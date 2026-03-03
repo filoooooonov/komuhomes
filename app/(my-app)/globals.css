@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  --green: #22693f;
+  --green_dark: #0a3523;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-green: var(--green);
+  --color-green_dark: var(--green_dark);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #f6f6f6;
+    --foreground: #000000;
+    --green: #22693f;
+    --green_dark: #0a3523;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+h1 {
+  @apply text-6xl text-black;
+}
+
+p {
+  @apply text-black/40;
+}
+
+.button_main {
+  @apply bg-green px-4 py-2 rounded-full text-white flex;
+}
