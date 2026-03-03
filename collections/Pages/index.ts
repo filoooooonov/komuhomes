@@ -15,6 +15,7 @@ import { generatePreviewPath } from "../../utilities/generatePreviewPath";
 import { revalidateDelete, revalidatePage } from "./hooks/revalidatePage";
 import { ContactBlock } from "@/blocks/ContactBlock/config";
 import { BannerGreen } from "@/blocks/BannerGreen/config";
+import { CustomerStory } from "@/blocks/CustomerStory/config";
 import {
   MetaDescriptionField,
   MetaImageField,
@@ -86,6 +87,7 @@ export const Pages: CollectionConfig<"pages"> = {
                 VideoBlock,
                 ContactBlock,
                 BannerGreen,
+                CustomerStory,
               ],
               required: true,
               admin: {

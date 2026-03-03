@@ -1,7 +1,8 @@
 import type { Block } from "payload";
 
 export const BannerGreen: Block = {
-  slug: "bannerGreenBlock",
+  // Keep slug stable so existing content with blockType "bannergreen" works
+  slug: "bannergreen",
   interfaceName: "BannerGreenBlock",
   fields: [
     {

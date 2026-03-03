@@ -146,6 +146,7 @@ export interface Page {
     | VideoBlock
     | ContactBlock
     | BannerGreenBlock
+    | CustomerStoryBlock
   )[];
   meta?: {
     title?: string | null;
@@ -681,7 +682,50 @@ export interface BannerGreenBlock {
   title: string;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'bannerGreenBlock';
+  blockType: 'bannergreen';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CustomerStoryBlock".
+ */
+export interface CustomerStoryBlock {
+  richText?: {
+    root: {
+      type: string;
+      children: {
+        type: string;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  links?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?: {
+            relationTo: 'pages';
+            value: string | Page;
+          } | null;
+          url?: string | null;
+          label: string;
+          /**
+           * Choose how the link should be rendered.
+           */
+          appearance?: ('default' | 'outline') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'customerStory';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -925,7 +969,8 @@ export interface PagesSelect<T extends boolean = true> {
         privacyPolicy?: T | PrivacyPolicyBlockSelect<T>;
         videoBlock?: T | VideoBlockSelect<T>;
         contactBlock?: T | ContactBlockSelect<T>;
-        bannerGreenBlock?: T | BannerGreenBlockSelect<T>;
+        bannergreen?: T | BannerGreenBlockSelect<T>;
+        customerStory?: T | CustomerStoryBlockSelect<T>;
       };
   meta?:
     | T
@@ -1089,6 +1134,30 @@ export interface ContactBlockSelect<T extends boolean = true> {
 export interface BannerGreenBlockSelect<T extends boolean = true> {
   description?: T;
   title?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CustomerStoryBlock_select".
+ */
+export interface CustomerStoryBlockSelect<T extends boolean = true> {
+  richText?: T;
+  links?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+              appearance?: T;
+            };
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }

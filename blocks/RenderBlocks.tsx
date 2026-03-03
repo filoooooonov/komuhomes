@@ -10,6 +10,7 @@ import { PrivacyPolicyBlock } from "@/blocks/PrivacyPolicy/Component";
 import { VideoBlock } from "@/blocks/VideoBlock/Component";
 import { ContactBlock } from "@/blocks/ContactBlock/Component";
 import { BannerGreenBlock } from "@/blocks/BannerGreen/Component";
+import { CustomerStoryBlock } from "@/blocks/CustomerStory/Component";
 const blockComponents = {
   content: ContentBlock,
   mainHero: MainHeroBlock,
@@ -21,7 +22,8 @@ const blockComponents = {
   contactBlock: ContactBlock,
   // Support both old and new slugs for existing content
   bannergreen: BannerGreenBlock,
-  bannerGreenBlock: BannerGreenBlock,
+  customerStory: CustomerStoryBlock,
+  customerStoryBlock: CustomerStoryBlock,
 };
 
 export const RenderBlocks: React.FC<{
