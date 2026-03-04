@@ -22,7 +22,7 @@ export const MainHeroBlock: React.FC<MainHeroProps> = ({
       <div className="pt-40 pb-20 h-full flex flex-col justify-between">
         <h1 className="max-w-3xl">{title}</h1>
         <div className="space-y-6">
-          <p className="font-medium">{mainText}</p>
+          <p className="font-medium max-w-1/4">{mainText}</p>
           <ButtonMain text={mainCTAText} />
         </div>
       </div>

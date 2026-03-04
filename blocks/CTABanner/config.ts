@@ -31,6 +31,13 @@ export const CTABannerBlock: Block = {
       required: true,
       label: "Email address",
     },
+    {
+      name: "image",
+      type: "upload",
+      relationTo: "media",
+      required: false,
+      label: "Image",
+    },
   ],
   labels: {
     plural: "CTA Banner Blocks",

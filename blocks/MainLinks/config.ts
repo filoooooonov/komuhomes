@@ -1,36 +1,37 @@
 import type { Block } from "payload";
 
-import {
-  FixedToolbarFeature,
-  HeadingFeature,
-  InlineToolbarFeature,
-  lexicalEditor,
-} from "@payloadcms/richtext-lexical";
-
-import { linkGroup } from "../../fields/linkGroup";
+import { link } from "../../fields/link";
 
 export const MainLinksBlock: Block = {
   slug: "mainLinks",
   interfaceName: "MainLinksBlock",
   fields: [
     {
-      name: "description",
-      type: "text",
-      required: true,
-      label: "Description",
-    },
-    {
-      name: "clients",
+      name: "links",
       type: "array",
-      required: false,
-      label: "Clients",
+      required: true,
+      label: "Links",
       fields: [
         {
-          name: "name",
+          name: "image",
+          type: "upload",
+          relationTo: "media",
+          required: false,
+          label: "Image",
+        },
+        {
+          name: "title",
           type: "text",
           required: true,
-          label: "Name",
+          label: "Title",
         },
+        {
+          name: "subtitle",
+          type: "text",
+          required: false,
+          label: "Subtitle",
+        },
+        link({ disableLabel: true }),
       ],
     },
   ],

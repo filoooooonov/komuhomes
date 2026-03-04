@@ -735,13 +735,25 @@ export interface ServicesBlock {
  * via the `definition` "MainLinksBlock".
  */
 export interface MainLinksBlock {
-  description: string;
-  clients?:
-    | {
-        name: string;
-        id?: string | null;
-      }[]
-    | null;
+  links: {
+    image?: (string | null) | Media;
+    title: string;
+    subtitle?: string | null;
+    link?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?: {
+        relationTo: 'pages';
+        value: string | Page;
+      } | null;
+      url?: string | null;
+      /**
+       * Choose how the link should be rendered.
+       */
+      appearance?: ('default' | 'outline') | null;
+    };
+    id?: string | null;
+  }[];
   id?: string | null;
   blockName?: string | null;
   blockType: 'mainLinks';
@@ -753,12 +765,8 @@ export interface MainLinksBlock {
 export interface CTABannerBlock {
   title: string;
   ctaText: string;
-  'CTA Button text'?:
-    | {
-        name: string;
-        id?: string | null;
-      }[]
-    | null;
+  email: string;
+  image?: (string | null) | Media;
   id?: string | null;
   blockName?: string | null;
   blockType: 'ctaBanner';
@@ -1221,11 +1229,21 @@ export interface ServicesBlockSelect<T extends boolean = true> {
  * via the `definition` "MainLinksBlock_select".
  */
 export interface MainLinksBlockSelect<T extends boolean = true> {
-  description?: T;
-  clients?:
+  links?:
     | T
     | {
-        name?: T;
+        image?: T;
+        title?: T;
+        subtitle?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              appearance?: T;
+            };
         id?: T;
       };
   id?: T;
@@ -1238,12 +1256,8 @@ export interface MainLinksBlockSelect<T extends boolean = true> {
 export interface CTABannerBlockSelect<T extends boolean = true> {
   title?: T;
   ctaText?: T;
-  'CTA Button text'?:
-    | T
-    | {
-        name?: T;
-        id?: T;
-      };
+  email?: T;
+  image?: T;
   id?: T;
   blockName?: T;
 }
