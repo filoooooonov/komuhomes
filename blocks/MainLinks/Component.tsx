@@ -5,6 +5,8 @@ import type { MainLinksBlock as MainLinksBlockProps } from "@/payload-types";
 import RichText from "@/components/RichText";
 import { CMSLink } from "@/components/Link";
 import { Media } from "@/components/Media";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 
 export const MainLinksBlock: React.FC<MainLinksBlockProps> = ({
@@ -27,7 +29,7 @@ export const MainLinksBlock: React.FC<MainLinksBlockProps> = ({
           </div>
           <div className="pt-6 flex justify-between">
             <p className="text-black! font-medium text-3xl!">{link.title}</p>
-            <div className="bg-white shadow-lg shadow-neutral-100 rounded-full w-12 h-12 flex justify-between items-center">-</div>
+            <Link href={link.link?.url || ""} className="bg-white shadow-lg shadow-neutral-100 rounded-full w-12 h-12 p-2 cursor-pointer flex justify-center items-center"><ArrowRight /></Link>
           </div>
 
           <p className="text-sm flex items-center gap-2"><span className="bg-green block rounded-full w-2 h-2"></span>{link.subtitle}</p>
