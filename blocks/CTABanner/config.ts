@@ -1,0 +1,39 @@
+import type { Block } from "payload";
+
+import {
+  FixedToolbarFeature,
+  HeadingFeature,
+  InlineToolbarFeature,
+  lexicalEditor,
+} from "@payloadcms/richtext-lexical";
+
+import { linkGroup } from "../../fields/linkGroup";
+
+export const CTABannerBlock: Block = {
+  slug: "ctaBanner",
+  interfaceName: "CTABannerBlock",
+  fields: [
+    {
+      name: "title",
+      type: "text",
+      required: true,
+      label: "Title",
+    },
+    {
+      name: "ctaText",
+      type: "text",
+      required: true,
+      label: "CTA Button Text",
+    },
+    {
+      name: "email",
+      type: "email",
+      required: true,
+      label: "Email address",
+    },
+  ],
+  labels: {
+    plural: "CTA Banner Blocks",
+    singular: "CTA Banner Block",
+  },
+};

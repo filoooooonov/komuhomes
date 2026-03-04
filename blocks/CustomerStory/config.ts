@@ -14,26 +14,11 @@ export const CustomerStory: Block = {
   interfaceName: "CustomerStoryBlock",
   fields: [
     {
-      name: "richText",
-      type: "richText",
-      editor: lexicalEditor({
-        features: ({ rootFeatures }) => {
-          return [
-            ...rootFeatures,
-            HeadingFeature({ enabledHeadingSizes: ["h1", "h2", "h3", "h4"] }),
-            FixedToolbarFeature(),
-            InlineToolbarFeature(),
-          ];
-        },
-      }),
-      label: false,
+      name: "text",
+      type: "text",
+      required: true,
+      label: "Text",
     },
-    linkGroup({
-      appearances: ["default", "outline"],
-      overrides: {
-        maxRows: 2,
-      },
-    }),
   ],
   labels: {
     plural: "Customer Stories",

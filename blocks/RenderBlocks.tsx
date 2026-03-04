@@ -11,6 +11,10 @@ import { VideoBlock } from "@/blocks/VideoBlock/Component";
 import { ContactBlock } from "@/blocks/ContactBlock/Component";
 import { BannerGreenBlock } from "@/blocks/BannerGreen/Component";
 import { CustomerStoryBlock } from "@/blocks/CustomerStory/Component";
+import { ClientMarqueeBlock } from "@/blocks/ClientMarquee/Component";
+import { ServicesBlock } from "@/blocks/Services/Component";
+import { MainLinksBlock } from "@/blocks/MainLinks/Component";
+import { CTABannerBlock } from "@/blocks/CTABanner/Component";
 const blockComponents = {
   content: ContentBlock,
   mainHero: MainHeroBlock,
@@ -20,10 +24,12 @@ const blockComponents = {
   privacyPolicy: PrivacyPolicyBlock,
   videoBlock: VideoBlock,
   contactBlock: ContactBlock,
-  // Support both old and new slugs for existing content
   bannergreen: BannerGreenBlock,
   customerStory: CustomerStoryBlock,
-  customerStoryBlock: CustomerStoryBlock,
+  clientMarquee: ClientMarqueeBlock,
+  services: ServicesBlock,
+  mainLinks: MainLinksBlock,
+  ctaBanner: CTABannerBlock,
 };
 
 export const RenderBlocks: React.FC<{

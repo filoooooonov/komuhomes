@@ -16,6 +16,10 @@ import { revalidateDelete, revalidatePage } from "./hooks/revalidatePage";
 import { ContactBlock } from "@/blocks/ContactBlock/config";
 import { BannerGreen } from "@/blocks/BannerGreen/config";
 import { CustomerStory } from "@/blocks/CustomerStory/config";
+import { ClientMarquee } from "@/blocks/ClientMarquee/config";
+import { ServicesBlock } from "@/blocks/Services/config";
+import { MainLinksBlock } from "@/blocks/MainLinks/config";
+import { CTABannerBlock } from "@/blocks/CTABanner/config";
 import {
   MetaDescriptionField,
   MetaImageField,
@@ -88,6 +92,10 @@ export const Pages: CollectionConfig<"pages"> = {
                 ContactBlock,
                 BannerGreen,
                 CustomerStory,
+                ClientMarquee,
+                ServicesBlock,
+                MainLinksBlock,
+                CTABannerBlock,
               ],
               required: true,
               admin: {

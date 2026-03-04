@@ -147,6 +147,10 @@ export interface Page {
     | ContactBlock
     | BannerGreenBlock
     | CustomerStoryBlock
+    | ClientMarqueeBlock
+    | ServicesBlock
+    | MainLinksBlock
+    | CTABannerBlock
   )[];
   meta?: {
     title?: string | null;
@@ -689,43 +693,75 @@ export interface BannerGreenBlock {
  * via the `definition` "CustomerStoryBlock".
  */
 export interface CustomerStoryBlock {
-  richText?: {
-    root: {
-      type: string;
-      children: {
-        type: string;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  links?:
+  text: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'customerStory';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ClientMarqueeBlock".
+ */
+export interface ClientMarqueeBlock {
+  description: string;
+  clients?:
     | {
-        link: {
-          type?: ('reference' | 'custom') | null;
-          newTab?: boolean | null;
-          reference?: {
-            relationTo: 'pages';
-            value: string | Page;
-          } | null;
-          url?: string | null;
-          label: string;
-          /**
-           * Choose how the link should be rendered.
-           */
-          appearance?: ('default' | 'outline') | null;
-        };
+        name: string;
         id?: string | null;
       }[]
     | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'customerStory';
+  blockType: 'clientMarquee';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicesBlock".
+ */
+export interface ServicesBlock {
+  description: string;
+  clients?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'services';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MainLinksBlock".
+ */
+export interface MainLinksBlock {
+  description: string;
+  clients?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'mainLinks';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CTABannerBlock".
+ */
+export interface CTABannerBlock {
+  title: string;
+  ctaText: string;
+  'CTA Button text'?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'ctaBanner';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -971,6 +1007,10 @@ export interface PagesSelect<T extends boolean = true> {
         contactBlock?: T | ContactBlockSelect<T>;
         bannergreen?: T | BannerGreenBlockSelect<T>;
         customerStory?: T | CustomerStoryBlockSelect<T>;
+        clientMarquee?: T | ClientMarqueeBlockSelect<T>;
+        services?: T | ServicesBlockSelect<T>;
+        mainLinks?: T | MainLinksBlockSelect<T>;
+        ctaBanner?: T | CTABannerBlockSelect<T>;
       };
   meta?:
     | T
@@ -1142,20 +1182,66 @@ export interface BannerGreenBlockSelect<T extends boolean = true> {
  * via the `definition` "CustomerStoryBlock_select".
  */
 export interface CustomerStoryBlockSelect<T extends boolean = true> {
-  richText?: T;
-  links?:
+  text?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ClientMarqueeBlock_select".
+ */
+export interface ClientMarqueeBlockSelect<T extends boolean = true> {
+  description?: T;
+  clients?:
     | T
     | {
-        link?:
-          | T
-          | {
-              type?: T;
-              newTab?: T;
-              reference?: T;
-              url?: T;
-              label?: T;
-              appearance?: T;
-            };
+        name?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ServicesBlock_select".
+ */
+export interface ServicesBlockSelect<T extends boolean = true> {
+  description?: T;
+  clients?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MainLinksBlock_select".
+ */
+export interface MainLinksBlockSelect<T extends boolean = true> {
+  description?: T;
+  clients?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CTABannerBlock_select".
+ */
+export interface CTABannerBlockSelect<T extends boolean = true> {
+  title?: T;
+  ctaText?: T;
+  'CTA Button text'?:
+    | T
+    | {
+        name?: T;
         id?: T;
       };
   id?: T;
