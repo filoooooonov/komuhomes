@@ -13,9 +13,9 @@ export const MainLinksBlock: React.FC<MainLinksBlockProps> = ({
   links
 }) => {
   return (
-    <section className='bg-white px-4 lg:px-20 py-40 grid grid-cols-2 gap-20'>
+    <section className="bg-white px-4 lg:px-20 py-40 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20">
       {links.map((link) => (
-        <div key={link.id} className="flex flex-col">
+        <div key={link.id} className="flex flex-col l">
           <div className="relative bg-neutral-100 rounded-3xl border-4 border-white h-125 shadow-2xl shadow-neutral-200 w-full overflow-hidden">
             {link.image && (
               <Media
@@ -27,7 +27,7 @@ export const MainLinksBlock: React.FC<MainLinksBlockProps> = ({
               />
             )}
           </div>
-          <div className="pt-6 flex justify-between">
+          <div className="pt-6 flex  gap-3 flex-row items-center justify-between">
             <p className="text-black! font-medium text-3xl!">{link.title}</p>
             <Link href={link.link?.url || ""} className="bg-white shadow-lg shadow-neutral-100 rounded-full w-12 h-12 p-2 cursor-pointer flex justify-center items-center"><ArrowRight /></Link>
           </div>

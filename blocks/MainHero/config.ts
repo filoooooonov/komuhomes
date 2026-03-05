@@ -31,6 +31,13 @@ export const MainHero: Block = {
       required: true,
       label: "Main CTA Button Text",
     },
+    {
+      name: "image",
+      type: "upload",
+      relationTo: "media",
+      required: false,
+      label: "Background Image",
+    },
   ],
   labels: {
     singular: "Main Hero",

@@ -1,8 +1,13 @@
+import { ArrowRightIcon } from 'lucide-react'
 import React from 'react'
 
 export default function ButtonMain({ text }: { text: string }) {
     return (
-        <button className="button_main text-white rounded-full pr-1 py-1 flex items-center gap-4 max-h-10  cursor-pointer"><span className="pl-6 py-1">{text}</span><span className="bg-[#3e9a64] block rounded-full w-8 h-8 aspect-square">-</span></button>
-
+        <button className="bg-[#3a7a54] pl-4 pr-1 hover:bg-[#4b8262] duration-150 text-white rounded-full py-1 w-max flex items-center gap-4 max-h-10 cursor-pointer">
+            <span className="py-1">{text}</span>
+            <span className="bg-[#3e9a64] flex items-center justify-center rounded-full w-8 h-8 aspect-square">
+                <ArrowRightIcon className="w-4 h-4" />
+            </span>
+        </button>
     )
 }

@@ -10,8 +10,8 @@ export const ClientMarqueeBlock: React.FC<ClientMarqueeBlockProps> = ({
   clients,
 }) => {
   return (
-    <section className="flex flex-row px-4 lg:px-20 py-20">
-      <div className="w-[20%]">
+    <section className="flex flex-col md:flex-row px-4 lg:px-20 py-20 gap-8 md:gap-12">
+      <div className="w-full md:w-[20%]">
         <p>{description}</p>
       </div>
       <div className="w-full"></div>

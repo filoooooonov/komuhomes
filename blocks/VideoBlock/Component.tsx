@@ -33,17 +33,17 @@ export const VideoBlock: React.FC<VideoBlockProps> = ({ videoUrl }) => {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
-    <section ref={containerRef} id="video" className="relative z-50 h-[200vh]">
+    <section ref={containerRef} id="video" className="relative z-50 h-[200vh] px-4 md:px-0">
       <div className="hidden md:block absolute top-0 left-0 h-100 w-full bg-background_dark"></div>
       <motion.div
         style={{
           scale,
           borderRadius,
         }}
-        className="sticky top-0 w-full h-screen overflow-hidden bg-neutral-200"
+        className="sticky top-0 w-full h-screen overflow-hidden bg-neutral-200 rounded-3xl md:rounded-none"
       >
         <div className="absolute inset-0 flex items-center justify-center">
-          <p className="absolute left-12 top-10 text-xl text-neutral-200 z-20 flex items-center gap-2">
+          <p className="absolute left-4 md:left-12 top-6 md:top-10 text-base md:text-xl text-neutral-200 z-20 flex items-center gap-2">
             <LiaCubeSolid className="size-8" />
             Product Showcase{" "}
           </p>

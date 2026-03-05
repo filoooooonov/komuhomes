@@ -169,7 +169,7 @@ export const FormBlock: React.FC<
   );
 
   return (
-    <div className="relative space-y-6 bg-stone-50 border-4 overflow-hidden border-stone-200 rounded-4xl p-12 shadow-xl shadow-stone-200/50">
+    <div className="relative space-y-6 bg-stone-50 border-4 overflow-hidden border-stone-200 rounded-4xl p-6 sm:p-8 lg:p-12 shadow-xl shadow-stone-200/50">
       {/* <div className="absolute top-0 left-0 h-full w-full flex justify-center rounded-3xl items-center bg-white/50 backdrop-blur-xs ">
         <p className="text-neutral-800 text-lg text-center">
           Coming soon. <br /> Please contact us via email.

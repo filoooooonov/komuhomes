@@ -5,10 +5,9 @@ import { NavDesktop } from "@/components/sections/NavDesktop";
 import NavMobile from "@/components/sections/NavMobile";
 
 const navigationLinks = [
-  { id: "home", label: "Solution" },
-  { id: "story", label: "Our story" },
-  { id: "investors", label: "For investors" },
-  { id: "contact", label: "Contact us" },
+  { id: "about", label: "About us" },
+  { id: "careers", label: "Careers" },
+  { id: "blog", label: "Blog" },
 ];
 
 export default function Nav() {

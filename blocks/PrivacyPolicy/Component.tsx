@@ -8,7 +8,7 @@ export const PrivacyPolicyBlock: React.FC<PrivacyPolicyProps> = ({
 }) => {
   return (
     <div className="relative z-20 pb-[var(--footer-height-mobile)] md:pb-[var(--footer-height-desktop)]">
-      <div className="bg-background pt-40 pb-20">
+      <div className="bg-background pt-32 md:pt-40 pb-16 md:pb-20 px-4 md:px-0">
         <div className="max-w-3xl mx-auto">
           {richText && (
             <RichText

@@ -12,14 +12,14 @@ export const CTABannerBlock: React.FC<CTABannerBlockProps> = ({
   image,
 }) => {
   return (
-    <section className="px-4 lg:px-20 py-20 flex justify-between w-full">
-      <div className="w-1/2 flex items-center flex-col">
+    <section className="px-4 lg:px-20 py-20 flex flex-col lg:flex-row justify-between w-full gap-10 lg:gap-0">
+      <div className="w-full lg:w-1/2 flex items-start lg:items-center flex-col">
         <div className="h-full">
           <h2 className="text-4xl font-medium mb-8">{title}</h2>
           <ButtonMain text={ctaText} />
         </div>
       </div>
-      <div className="">
+      <div className="w-full lg:w-auto">
         <div className="relative h-60 w-60 rounded-2xl overflow-hidden mb-6">
 
           <Media
