@@ -31,8 +31,8 @@ export const ServicesBlock: React.FC<ServicesBlockComponentProps> = ({
 
   return (
     <section className="px-4 lg:px-20 py-16 lg:py-32">
-      <div className="bg-white rounded-3xl h-full lg:rounded-[48px] overflow-hidden grid grid-cols-1 lg:grid-cols-2 min-h-[480px] lg:min-h-[600px]">
-        <div className="p-6 lg:p-12 flex flex-col justify-end">
+      <div className="bg-white rounded-3xl h-full lg:rounded-[48px] overflow-hidden flex flex-col lg:flex-row justify-between min-h-[480px] lg:min-h-[600px]">
+        <div className="p-6 lg:p-12 flex flex-col justify-end lg:w-[50%]">
 
 
           <div className="flex flex-col gap-1" role="list">
@@ -81,7 +81,7 @@ export const ServicesBlock: React.FC<ServicesBlockComponentProps> = ({
           </div>
         </div>
 
-        <div className="relative bg-neutral-100 min-h-[280px] lg:min-h-full order-first lg:order-none">
+        <div className="relative lg:w-[40%] bg-neutral-100 min-h-[280px] lg:min-h-full order-first lg:order-none">
           {imageResource && (
             <div className="absolute inset-0 transition-opacity duration-300 ease-out">
               <MediaComponent
@@ -92,6 +92,7 @@ export const ServicesBlock: React.FC<ServicesBlockComponentProps> = ({
               />
             </div>
           )}
+
         </div>
       </div>
     </section>

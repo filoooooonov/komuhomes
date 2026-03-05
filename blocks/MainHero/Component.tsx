@@ -27,6 +27,7 @@ export const MainHeroBlock: React.FC<MainHeroProps> = ({
         <Media
           resource={image}
           fill
+          priority
           className="absolute top-0 left-0 w-full h-full object-cover z-0 select-none"
           pictureClassName="relative block size-full"
           imgClassName="object-cover"
