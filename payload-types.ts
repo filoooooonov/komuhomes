@@ -707,7 +707,7 @@ export interface ClientMarqueeBlock {
   description: string;
   clients?:
     | {
-        name: string;
+        image: string | Media;
         id?: string | null;
       }[]
     | null;
@@ -1206,7 +1206,7 @@ export interface ClientMarqueeBlockSelect<T extends boolean = true> {
   clients?:
     | T
     | {
-        name?: T;
+        image?: T;
         id?: T;
       };
   id?: T;

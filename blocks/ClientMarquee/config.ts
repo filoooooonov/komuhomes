@@ -26,10 +26,11 @@ export const ClientMarquee: Block = {
       label: "Clients",
       fields: [
         {
-          name: "name",
-          type: "text",
+          name: "image",
+          type: "upload",
+          relationTo: "media",
           required: true,
-          label: "Name",
+          label: "Client logo",
         },
       ],
     },
