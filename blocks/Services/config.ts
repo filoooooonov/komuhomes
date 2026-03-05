@@ -14,22 +14,29 @@ export const ServicesBlock: Block = {
   interfaceName: "ServicesBlock",
   fields: [
     {
-      name: "description",
-      type: "text",
-      required: true,
-      label: "Description",
-    },
-    {
-      name: "clients",
+      name: "services",
       type: "array",
       required: false,
-      label: "Clients",
+      label: "Services",
       fields: [
         {
-          name: "name",
+          name: "title",
           type: "text",
           required: true,
-          label: "Name",
+          label: "Title",
+        },
+        {
+          name: "description",
+          type: "textarea",
+          required: true,
+          label: "Description",
+        },
+        {
+          name: "image",
+          type: "upload",
+          relationTo: "media",
+          required: false,
+          label: "Image",
         },
       ],
     },

@@ -719,10 +719,11 @@ export interface ClientMarqueeBlock {
  * via the `definition` "ServicesBlock".
  */
 export interface ServicesBlock {
-  description: string;
-  clients?:
+  services?:
     | {
-        name: string;
+        title: string;
+        description: string;
+        image?: (string | null) | Media;
         id?: string | null;
       }[]
     | null;
@@ -1214,11 +1215,12 @@ export interface ClientMarqueeBlockSelect<T extends boolean = true> {
  * via the `definition` "ServicesBlock_select".
  */
 export interface ServicesBlockSelect<T extends boolean = true> {
-  description?: T;
-  clients?:
+  services?:
     | T
     | {
-        name?: T;
+        title?: T;
+        description?: T;
+        image?: T;
         id?: T;
       };
   id?: T;

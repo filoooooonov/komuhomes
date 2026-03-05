@@ -1,24 +1,98 @@
-import React from "react";
+"use client";
 
-import type { ServicesBlock as ServicesBlockProps } from "@/payload-types";
+import React, { useState } from "react";
 
-import RichText from "@/components/RichText";
-import { CMSLink } from "@/components/Link";
+import type { Media as MediaType, ServicesBlock as ServicesBlockProps } from "@/payload-types";
 
-export const ServicesBlock: React.FC<ServicesBlockProps> = ({
-  description,
-  clients,
+import { Media as MediaComponent } from "@/components/Media";
+
+type ServiceItem = {
+  id?: string | null;
+  title: string;
+  description: string;
+  image?: string | MediaType | null;
+};
+
+type ServicesBlockComponentProps = Omit<ServicesBlockProps, "clients"> & {
+  services?: ServiceItem[] | null;
+};
+
+export const ServicesBlock: React.FC<ServicesBlockComponentProps> = ({
+  services,
 }) => {
-  return (
-    <section className="px-4 lg:px-20 py-32">
-      <div className="bg-white rounded-[48px] h-[800px] grid grid-cols-2">
-        <div className="p-12 flex flex-end">
-          <div>
-            <h3>Customer Service</h3>
-          </div>
+  const [openIndex, setOpenIndex] = useState<number>(0);
+  const selectedService = services?.[openIndex];
+  const imageResource =
+    selectedService && typeof selectedService.image !== "string"
+      ? selectedService.image
+      : null;
 
+  if (!services?.length) return null;
+
+  return (
+    <section className="px-4 lg:px-20 py-16 lg:py-32">
+      <div className="bg-white rounded-3xl h-full lg:rounded-[48px] overflow-hidden grid grid-cols-1 lg:grid-cols-2 min-h-[480px] lg:min-h-[600px]">
+        <div className="p-6 lg:p-12 flex flex-col justify-end">
+
+
+          <div className="flex flex-col gap-1" role="list">
+            {services.map((service, index) => {
+              const isOpen = openIndex === index;
+              return (
+                <div
+                  key={service.id ?? index}
+                  className="border-b cursor-pointer border-neutral-200 last:border-b-0"
+                  role="listitem"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(index)}
+                    className="w-full py-4 lg:py-5 flex items-center cursor-pointer justify-between gap-4 text-left group"
+                    aria-expanded={isOpen}
+                    aria-controls={`service-content-${index}`}
+                    id={`service-trigger-${index}`}
+                  >
+                    <span
+                      className={`text-base lg:text-2xl font-medium transition-colors ${isOpen ? "text-neutral-900" : "text-neutral-400 group-hover:text-neutral-800"
+                        }`}
+                    >
+                      {service.title}
+                    </span>
+
+                  </button>
+                  <div
+                    id={`service-content-${index}`}
+                    role="region"
+                    aria-labelledby={`service-trigger-${index}`}
+                    className="grid transition-[grid-template-rows] duration-300 ease-out"
+                    style={{
+                      gridTemplateRows: isOpen ? "1fr" : "0fr",
+                    }}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pb-4 lg:pb-5 text-white/80 text-sm lg:text-sm max-w-3/4 leading-relaxed">
+                        {service.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
-        <div className="bg-neutral-100 h-full w-full"></div>
+
+        <div className="relative bg-neutral-100 min-h-[280px] lg:min-h-full order-first lg:order-none">
+          {imageResource && (
+            <div className="absolute inset-0 transition-opacity duration-300 ease-out">
+              <MediaComponent
+                resource={imageResource as MediaType}
+                fill
+                imgClassName="object-cover"
+                className="absolute inset-0"
+              />
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
