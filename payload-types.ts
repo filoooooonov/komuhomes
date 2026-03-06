@@ -153,6 +153,8 @@ export interface Page {
     | CTABannerBlock
     | CareersHeroBlock
     | CareersPositionsBlock
+    | AboutStoryBlock
+    | AboutTeamBlock
   )[];
   meta?: {
     title?: string | null;
@@ -804,6 +806,38 @@ export interface CareersPositionsBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutStoryBlock".
+ */
+export interface AboutStoryBlock {
+  title: string;
+  text: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutStory';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutTeamBlock".
+ */
+export interface AboutTeamBlock {
+  title: string;
+  text: string;
+  teamMembers?:
+    | {
+        image: string | Media;
+        name: string;
+        role: string;
+        email?: string | null;
+        linkedin?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutTeam';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -1052,6 +1086,8 @@ export interface PagesSelect<T extends boolean = true> {
         ctaBanner?: T | CTABannerBlockSelect<T>;
         careersHero?: T | CareersHeroBlockSelect<T>;
         careersPositions?: T | CareersPositionsBlockSelect<T>;
+        aboutStory?: T | AboutStoryBlockSelect<T>;
+        aboutTeam?: T | AboutTeamBlockSelect<T>;
       };
   meta?:
     | T
@@ -1316,6 +1352,36 @@ export interface CareersPositionsBlockSelect<T extends boolean = true> {
     | {
         name?: T;
         link?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutStoryBlock_select".
+ */
+export interface AboutStoryBlockSelect<T extends boolean = true> {
+  title?: T;
+  text?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutTeamBlock_select".
+ */
+export interface AboutTeamBlockSelect<T extends boolean = true> {
+  title?: T;
+  text?: T;
+  teamMembers?:
+    | T
+    | {
+        image?: T;
+        name?: T;
+        role?: T;
+        email?: T;
+        linkedin?: T;
         id?: T;
       };
   id?: T;
