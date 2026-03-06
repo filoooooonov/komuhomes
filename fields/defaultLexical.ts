@@ -1,22 +1,27 @@
 import type { TextFieldSingleValidation } from "payload";
 import {
   BoldFeature,
+  HeadingFeature,
   ItalicFeature,
   LinkFeature,
   ParagraphFeature,
-  lexicalEditor,
   UnderlineFeature,
+  FixedToolbarFeature,
+  InlineToolbarFeature,
+  lexicalEditor,
   type LinkFields,
 } from "@payloadcms/richtext-lexical";
 
 export const defaultLexical = lexicalEditor({
-  features: [
-    ParagraphFeature(),
-    UnderlineFeature(),
-    BoldFeature(),
-    ItalicFeature(),
+  features: ({ defaultFeatures }) => [
+    ...defaultFeatures,
+    FixedToolbarFeature(),
+    InlineToolbarFeature(),
+    HeadingFeature({
+      enabledHeadingSizes: ["h2", "h3", "h4", "h5", "h6"],
+    }),
     LinkFeature({
-      enabledCollections: ["pages"],
+      enabledCollections: ["pages", "posts"],
       fields: ({ defaultFields }) => {
         const defaultFieldsWithoutUrl = defaultFields.filter((field) => {
           if ("name" in field && field.name === "url") return false;

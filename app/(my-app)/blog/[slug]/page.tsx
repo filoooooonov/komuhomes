@@ -92,7 +92,7 @@ export default async function BlogPostPage({
           {/* <p className="text-xs font-medium uppercase tracking-[0.2em] text-emerald-300/70">
             Blog
           </p> */}
-          <h1 className="text-3xl md:text-4xl font-medium text-white">
+          <h1 className="text-2xl! md:text-4xl! font-medium text-white">
             {post.title}
           </h1>
           {publishedAt && (
@@ -115,8 +115,8 @@ export default async function BlogPostPage({
           <RichText
             data={post.content as any}
             enableGutter={false}
-            enableProse
-            className="max-w-none prose-invert"
+            enableProse={false}
+            className="blog-post-content prose md:prose-lg max-w-none [&_h2]:text-2xl md:[&_h2]:text-3xl [&_h3]:text-xl md:[&_h3]:text-2xl [&_h4]:text-lg md:[&_h4]:text-xl [&_h2]:font-medium [&_h3]:font-medium [&_h4]:font-medium [&_h2]:py-2 [&_h3]:py-2 [&_h4]:py-2"
           />
         )}
       </article>

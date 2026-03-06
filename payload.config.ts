@@ -74,6 +74,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     user: Users.slug,
+    css: path.resolve(dirname, "admin.css"),
     livePreview: {
       breakpoints: [
         {

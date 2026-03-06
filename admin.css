@@ -1,0 +1,11 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+/* Use Inter throughout the Payload admin rich text editor */
+.lexical-editor,
+.payload-richtext,
+.rich-text-editor,
+.rich-text-editor * {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif !important;
+}
+

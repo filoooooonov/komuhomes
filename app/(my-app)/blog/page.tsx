@@ -79,12 +79,12 @@ export default async function BlogPage() {
                 </div>
                 <div className="flex flex-col gap-3 md:items-start md:justify-between">
                   <div>
-                    <h1 className="text-2xl md:text-3xl font-medium text-white! mb-8">
+                    <h1 className="text-lg! md:text-2xl! font-medium text-white! mb-6">
                       {latestPost.title}
                     </h1>
 
                     {latestPost.excerpt && (
-                      <p className="text-sm md:text-base text-white/60!">
+                      <p className="text-sm md:text-sm text-white/60!">
                         {latestPost.excerpt}
                       </p>
                     )}

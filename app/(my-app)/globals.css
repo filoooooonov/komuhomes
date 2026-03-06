@@ -38,6 +38,11 @@ p {
   @apply text-black/40;
 }
 
+.blog-post-content p,
+.blog-post-content li {
+  @apply text-black;
+}
+
 .button_main {
   @apply bg-green px-4 py-2 rounded-full text-white flex;
 }
