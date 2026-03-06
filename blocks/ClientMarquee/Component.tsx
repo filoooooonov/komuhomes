@@ -19,16 +19,17 @@ export const ClientMarqueeBlock: React.FC<ClientMarqueeBlockProps> = ({
 
         <div className="bg-gradient-to-r from-background via-transparent to-background absolute top-0 left-0 w-full h-full z-10"></div>
         <Marquee
-          speed={50}
+          speed={35}
           className="flex items-center gap-8"
           autoFill
           direction="right"
+
           loop={0}
         >
           {clients?.map((client) => (
             <div key={client.id} className="flex items-center px-6">
               {client.image && (
-                <div className="relative h-20 lg:h-32 w-32">
+                <div className="relative h-20 lg:h-42 w-42 px-6">
                   <Media
                     resource={client.image}
                     fill
