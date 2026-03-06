@@ -36,7 +36,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/about"
+                  href="/about-us"
                   className="cursor-pointer hover:text-white transition-colors"
                 >
                   About us

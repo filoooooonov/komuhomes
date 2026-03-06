@@ -14,6 +14,7 @@ import nodemailer from "nodemailer";
 import { Pages } from "./collections/Pages";
 import { Users } from "./collections/Users";
 import { Categories } from "./collections/Categories";
+import { Posts } from "./collections/Posts";
 import { plugins } from "./plugins";
 import { defaultLexical } from "@/fields/defaultLexical";
 import { getServerSideURL } from "./utilities/getURL";
@@ -115,7 +116,7 @@ export default buildConfig({
   db: mongooseAdapter({
     url: process.env.DATABASE_URI || "",
   }),
-  collections: [Pages, Media, Users],
+  collections: [Pages, Posts, Media, Categories, Users],
   cors: [getServerSideURL()].filter(Boolean),
   email: resendEmailAdapter,
 
