@@ -16,6 +16,7 @@ import { ServicesBlock } from "@/blocks/landing/Services/Component";
 import { MainLinksBlock } from "@/blocks/landing/MainLinks/Component";
 import { CTABannerBlock } from "@/blocks/landing/CTABanner/Component";
 import { CareersHeroBlock } from "@/blocks/careers/CareersHero/Component";
+import { CareersPositionsBlock } from "@/blocks/careers/CareersPositions/Component";
 const blockComponents = {
   content: ContentBlock,
   mainHero: MainHeroBlock,
@@ -32,6 +33,7 @@ const blockComponents = {
   mainLinks: MainLinksBlock,
   ctaBanner: CTABannerBlock,
   careersHero: CareersHeroBlock,
+  careersPositions: CareersPositionsBlock,
 };
 
 export const RenderBlocks: React.FC<{

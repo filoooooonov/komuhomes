@@ -21,6 +21,7 @@ import { ServicesBlock } from "@/blocks/landing/Services/config";
 import { MainLinksBlock } from "@/blocks/landing/MainLinks/config";
 import { CTABannerBlock } from "@/blocks/landing/CTABanner/config";
 import { CareersHero } from "@/blocks/careers/CareersHero/config";
+import { CareersPositions } from "@/blocks/careers/CareersPositions/config";
 import {
   MetaDescriptionField,
   MetaImageField,
@@ -98,6 +99,7 @@ export const Pages: CollectionConfig<"pages"> = {
                 MainLinksBlock,
                 CTABannerBlock,
                 CareersHero,
+                CareersPositions,
               ],
               required: true,
               admin: {

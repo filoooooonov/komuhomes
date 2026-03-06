@@ -152,6 +152,7 @@ export interface Page {
     | MainLinksBlock
     | CTABannerBlock
     | CareersHeroBlock
+    | CareersPositionsBlock
   )[];
   meta?: {
     title?: string | null;
@@ -787,6 +788,22 @@ export interface CareersHeroBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CareersPositionsBlock".
+ */
+export interface CareersPositionsBlock {
+  positions?:
+    | {
+        name: string;
+        link?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'careersPositions';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -1034,6 +1051,7 @@ export interface PagesSelect<T extends boolean = true> {
         mainLinks?: T | MainLinksBlockSelect<T>;
         ctaBanner?: T | CTABannerBlockSelect<T>;
         careersHero?: T | CareersHeroBlockSelect<T>;
+        careersPositions?: T | CareersPositionsBlockSelect<T>;
       };
   meta?:
     | T
@@ -1285,6 +1303,21 @@ export interface CTABannerBlockSelect<T extends boolean = true> {
 export interface CareersHeroBlockSelect<T extends boolean = true> {
   text?: T;
   image?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CareersPositionsBlock_select".
+ */
+export interface CareersPositionsBlockSelect<T extends boolean = true> {
+  positions?:
+    | T
+    | {
+        name?: T;
+        link?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }
