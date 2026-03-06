@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import Link from "next/link";
 import ButtonCTA from "@/components/others/ButtonCTA";
 import Logo from "../Logo";
 import ButtonMain from "../ui/ButtonMain";
@@ -11,9 +12,7 @@ interface NavDesktopProps {
   setIsMobileMenuOpen: (isOpen: boolean) => void;
   activeSection: string;
   activeLinkDimensions: { width: number; left: number };
-  scrollToSection: (sectionId: string) => void;
-  updateActiveLinkDimensions: (e: React.MouseEvent<HTMLButtonElement>) => void;
-  handleMobileMenuClick: (sectionId: string) => void;
+  updateActiveLinkDimensions: (e: React.MouseEvent<HTMLElement>) => void;
   isVideoInView: boolean;
 }
 
@@ -23,9 +22,7 @@ export function NavDesktop({
   setIsMobileMenuOpen,
   activeSection,
   activeLinkDimensions,
-  scrollToSection,
   updateActiveLinkDimensions,
-  handleMobileMenuClick,
   isVideoInView,
 }: NavDesktopProps) {
   return (
@@ -75,12 +72,13 @@ export function NavDesktop({
                 />
               )}
               {navLinks.map((link) => (
-                <button
+                <Link
                   key={link.id}
+                  href={`/${link.id}`}
                   data-section={link.id}
                   onClick={(e) => {
                     updateActiveLinkDimensions(e);
-                    scrollToSection(link.id);
+                    setIsMobileMenuOpen(false);
                   }}
                   className={`cursor-pointer text-xs font-medium px-4 hover:bg-stone-200/50 duration-200 rounded-full py-2 relative ${activeSection === link.id
                     ? "text-neutral-900 bg-stone-200/50"
@@ -88,7 +86,7 @@ export function NavDesktop({
                     }`}
                 >
                   {link.label}
-                </button>
+                </Link>
               ))}
             </div>
           </div>

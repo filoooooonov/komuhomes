@@ -1,17 +1,19 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { NavDesktop } from "@/components/sections/NavDesktop";
 import NavMobile from "@/components/sections/NavMobile";
 
 const navigationLinks = [
-  { id: "about", label: "About us" },
+  { id: "about-us", label: "About us" },
   { id: "careers", label: "Careers" },
   { id: "blog", label: "Blog" },
 ];
 
 export default function Nav() {
   const navRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
   const [activeSection, setActiveSection] = useState("home");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeLinkDimensions, setActiveLinkDimensions] = useState({
@@ -21,23 +23,16 @@ export default function Nav() {
   const [isVideoInView, setIsVideoInView] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = ["home", "story", "investors", "contact"];
+    if (!pathname) return;
 
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (!element) continue;
+    const segments = pathname.split("/").filter(Boolean);
+    if (segments.length === 0) {
+      setActiveSection("home");
+      return;
+    }
 
-        const rect = element.getBoundingClientRect();
-        if (rect.top <= 100 && rect.bottom >= 100) {
-          setActiveSection(section);
-          break;
-        }
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    setActiveSection(segments[0]);
+  }, [pathname]);
 
   useEffect(() => {
     const videoSection = document.getElementById("video");
@@ -58,24 +53,14 @@ export default function Nav() {
     return () => observer.disconnect();
   }, []);
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      window.scrollTo({
-        top: element.offsetTop - 80,
-        behavior: "smooth",
-      });
-    }
-  };
-
   useEffect(() => {
     if (navRef.current && activeSection) {
-      const activeButton = navRef.current.querySelector(
-        `button[data-section="${activeSection}"]`
-      );
-      if (activeButton) {
-        const rect = activeButton.getBoundingClientRect();
-        const parentRect = activeButton.parentElement?.getBoundingClientRect();
+      const activeElement = navRef.current.querySelector(
+        `[data-section="${activeSection}"]`
+      ) as HTMLElement | null;
+      if (activeElement) {
+        const rect = activeElement.getBoundingClientRect();
+        const parentRect = activeElement.parentElement?.getBoundingClientRect();
         if (parentRect) {
           setActiveLinkDimensions({
             width: rect.width,
@@ -86,13 +71,8 @@ export default function Nav() {
     }
   }, [activeSection]);
 
-  const handleMobileMenuClick = (sectionId: string) => {
-    scrollToSection(sectionId);
-    setIsMobileMenuOpen(false);
-  };
-
   const updateActiveLinkDimensions = (
-    e: React.MouseEvent<HTMLButtonElement>
+    e: React.MouseEvent<HTMLElement>
   ) => {
     const button = e.currentTarget;
     const rect = button.getBoundingClientRect();
@@ -114,9 +94,7 @@ export default function Nav() {
           setIsMobileMenuOpen={setIsMobileMenuOpen}
           activeSection={activeSection}
           activeLinkDimensions={activeLinkDimensions}
-          scrollToSection={scrollToSection}
           updateActiveLinkDimensions={updateActiveLinkDimensions}
-          handleMobileMenuClick={handleMobileMenuClick}
           isVideoInView={isVideoInView}
         />
       </div>
@@ -126,7 +104,6 @@ export default function Nav() {
           setIsMobileMenuOpen={setIsMobileMenuOpen}
           navLinks={navigationLinks}
           activeSection={activeSection}
-          handleMobileMenuClick={handleMobileMenuClick}
         />
       </div>
     </nav>

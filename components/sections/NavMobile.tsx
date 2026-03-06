@@ -11,13 +11,11 @@ export default function NavMobile({
   setIsMobileMenuOpen,
   navLinks,
   activeSection,
-  handleMobileMenuClick,
 }: {
   isMobileMenuOpen: boolean;
   setIsMobileMenuOpen: (isOpen: boolean) => void;
   navLinks: { id: string; label: string }[];
   activeSection: string;
-  handleMobileMenuClick: (sectionId: string) => void;
 }) {
   return (
     <div className="w-full z-[9999] flex justify-between items-center px-4 py-3">
@@ -61,9 +59,10 @@ export default function NavMobile({
           >
             <div className="flex flex-col px-8 w-max pt-8 space-y-4 h-full">
               {navLinks.map((link) => (
-                <button
+                <Link
                   key={link.id}
-                  onClick={() => handleMobileMenuClick(link.id)}
+                  href={`/${link.id}`}
+                  onClick={() => setIsMobileMenuOpen(false)}
                   className={`text-center text-2xl font-medium py-3 px-6 rounded-full w-max ${
                     activeSection === link.id
                       ? "bg-background_dark/10"
@@ -71,7 +70,7 @@ export default function NavMobile({
                   }`}
                 >
                   {link.label}
-                </button>
+                </Link>
               ))}
               <Link
                 href="/#contact"

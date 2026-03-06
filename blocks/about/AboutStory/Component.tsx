@@ -8,7 +8,7 @@ export const AboutStoryBlock: React.FC<AboutStoryBlockProps> = ({
   text,
 }) => {
   return (
-    <section className="bg-[#fdfdfd]  px-4 lg:px-20 py-40">
+    <section className="bg-[#fdfdfd]  px-4 lg:px-20 pt-40">
       <div className="max-w-4xl mx-auto">
         <h1 className="text-4xl! font-medium mb-8">{title}</h1>
         <p className="text-black! whitespace-pre-line">{text}</p>
