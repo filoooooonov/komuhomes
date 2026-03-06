@@ -49,7 +49,6 @@ const jsxConverters: JSXConvertersFunction<NodeTypes> = ({
   ...defaultConverters,
   ...LinkJSXConverter({ internalDocToHref }),
   // Custom render for inline uploads so we can show media captions
-  // @ts-expect-error - defaultConverters type does not expose upload explicitly
   upload: (args) => {
     // Render the default upload (image)
     // @ts-expect-error - passthrough to default converter

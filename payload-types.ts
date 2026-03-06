@@ -748,7 +748,6 @@ export interface MainLinksBlock {
   links: {
     image?: (string | null) | Media;
     title: string;
-    subtitle?: string | null;
     link?: {
       type?: ('reference' | 'custom') | null;
       newTab?: boolean | null;
@@ -1365,7 +1364,6 @@ export interface MainLinksBlockSelect<T extends boolean = true> {
     | {
         image?: T;
         title?: T;
-        subtitle?: T;
         link?:
           | T
           | {

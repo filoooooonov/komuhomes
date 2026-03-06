@@ -25,12 +25,6 @@ export const MainLinksBlock: Block = {
           required: true,
           label: "Title",
         },
-        {
-          name: "subtitle",
-          type: "text",
-          required: false,
-          label: "Subtitle",
-        },
         link({ disableLabel: true }),
       ],
     },

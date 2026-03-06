@@ -1,42 +1,140 @@
 import React from "react";
 
-import type { MainLinksBlock as MainLinksBlockProps } from "@/payload-types";
+import type {
+  CareersPositionsBlock,
+  MainLinksBlock as MainLinksBlockProps,
+  Page,
+} from "@/payload-types";
+import configPromise from "@payload-config";
+import { draftMode } from "next/headers";
+import { getPayload } from "payload";
 
-import RichText from "@/components/RichText";
-import { CMSLink } from "@/components/Link";
 import { Media } from "@/components/Media";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
+function getLinkType(link: MainLinksBlockProps["links"][number]): "blog" | "careers" | null {
+  const title = (link.title || "").toLowerCase();
+  const url = (link.link?.url || "").toLowerCase();
 
-export const MainLinksBlock: React.FC<MainLinksBlockProps> = ({
-  links
-}) => {
+  if (title.includes("blog") || url.includes("/blog")) return "blog";
+  if (title.includes("career") || url.includes("/careers")) return "careers";
+
+  if (link.link?.reference && typeof link.link.reference.value === "object") {
+    const page = link.link.reference.value as Page;
+    if (page.slug === "blog") return "blog";
+    if (page.slug === "careers") return "careers";
+  }
+
+  return null;
+}
+
+function buildSubtitle(params: {
+  link: MainLinksBlockProps["links"][number];
+  postsCount: number;
+  careersCount: number;
+}): string {
+  const { link, postsCount, careersCount } = params;
+  const linkType = getLinkType(link);
+
+  if (linkType === "blog") {
+    const label = postsCount === 1 ? "article to read" : "articles to read";
+    return `${postsCount} ${label}`;
+  }
+
+  if (linkType === "careers") {
+    const label = careersCount === 1 ? "open position" : "open positions";
+    return `${careersCount} ${label}`;
+  }
+
+  return "";
+}
+
+export async function MainLinksBlock({ links }: MainLinksBlockProps) {
+  const { isEnabled: draft } = await draftMode();
+  const payload = await getPayload({ config: configPromise });
+
+  const [postsResult, careersResult] = await Promise.all([
+    payload.find({
+      collection: "posts",
+      draft,
+      limit: 1,
+      overrideAccess: draft,
+    }),
+    payload.find({
+      collection: "pages",
+      depth: 2,
+      draft,
+      limit: 1,
+      pagination: false,
+      overrideAccess: draft,
+      where: {
+        slug: {
+          equals: "careers",
+        },
+      },
+    }),
+  ]);
+
+  const postsCount =
+    typeof postsResult.totalDocs === "number"
+      ? postsResult.totalDocs
+      : Array.isArray(postsResult.docs)
+        ? postsResult.docs.length
+        : 0;
+
+  const careersPage = (careersResult.docs?.[0] || null) as Page | null;
+
+  let careersCount = 0;
+
+  if (careersPage?.layout && Array.isArray(careersPage.layout)) {
+    for (const block of careersPage.layout) {
+      if (block.blockType === "careersPositions") {
+        const positionsBlock = block as CareersPositionsBlock;
+        careersCount = positionsBlock.positions?.length ?? 0;
+        break;
+      }
+    }
+  }
+
   return (
     <section className="bg-white px-4 lg:px-20 py-40 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20">
-      {links.map((link) => (
-        <div key={link.id} className="flex flex-col l">
-          <div className="relative bg-neutral-100 rounded-3xl border-4 border-white h-125 shadow-2xl shadow-neutral-200 w-full overflow-hidden">
-            {link.image && (
-              <Media
-                resource={link.image}
-                fill
-                className="relative size-full"
-                pictureClassName="relative block size-full"
-                imgClassName="object-cover"
-              />
+      {links.map((link) => {
+        const subtitle = buildSubtitle({ link, postsCount, careersCount });
+
+        return (
+          <div key={link.id} className="flex flex-col l">
+            <div className="relative bg-neutral-100 rounded-3xl border-4 border-white h-125 shadow-2xl shadow-neutral-200 w-full overflow-hidden">
+              {link.image && (
+                <Media
+                  resource={link.image}
+                  fill
+                  className="relative size-full"
+                  pictureClassName="relative block size-full"
+                  imgClassName="object-cover"
+                />
+              )}
+            </div>
+            <div className="pt-6 flex  gap-3 flex-row items-center justify-between">
+              <p className="text-black! font-medium text-3xl!">{link.title}</p>
+              <Link
+                href={link.link?.url || ""}
+                className="bg-white shadow-lg shadow-neutral-100 rounded-full w-12 h-12 p-2 cursor-pointer flex justify-center items-center"
+              >
+                <ArrowRight />
+              </Link>
+            </div>
+
+            {subtitle && (
+              <p className="text-sm flex items-center gap-2">
+                <span className="bg-green block rounded-full w-2 h-2"></span>
+                {subtitle}
+              </p>
             )}
           </div>
-          <div className="pt-6 flex  gap-3 flex-row items-center justify-between">
-            <p className="text-black! font-medium text-3xl!">{link.title}</p>
-            <Link href={link.link?.url || ""} className="bg-white shadow-lg shadow-neutral-100 rounded-full w-12 h-12 p-2 cursor-pointer flex justify-center items-center"><ArrowRight /></Link>
-          </div>
-
-          <p className="text-sm flex items-center gap-2"><span className="bg-green block rounded-full w-2 h-2"></span>{link.subtitle}</p>
-        </div>
-      ))}
-
-
-    </section >
+        );
+      })}
+    </section>
   );
-};
+}
+
