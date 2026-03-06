@@ -3,10 +3,9 @@ import React from "react";
 import type { CustomerStoryBlock as CustomerStoryBlockProps } from "@/payload-types";
 import { BiSolidQuoteAltRight } from "react-icons/bi";
 import Video from "next-video";
-import type { Asset } from "next-video";
 import videoJson from "@/videos/Komu Homes X Premico ENG sub.mp4.json";
 
-const customerStoryVideo = videoJson as unknown as Asset;
+const customerStoryVideo = videoJson as any;
 
 export const CustomerStoryBlock: React.FC<CustomerStoryBlockProps> = ({
   text,
