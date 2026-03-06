@@ -108,49 +108,58 @@ export default async function BlogPage() {
         </div>
       </section>
 
-      {/* All posts */}
-      <section className="max-w-4xl mx-auto pb-8">
-        <p className="text-xs font-medium uppercase tracking-[0.2em] text-emerald-300/70 mb-4">
-          All posts
-        </p>
+      {/* All posts grid */}
+      <section className="bg-background px-4 lg:px-20 py-16">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-baseline justify-between mb-8">
+            <h2 className="text-2xl lg:text-3xl font-medium text-neutral-900">
+              All posts
+            </h2>
+            <p className="text-xs md:text-sm text-neutral-500">
+              {posts.length} {posts.length === 1 ? "article" : "articles"}
+            </p>
+          </div>
 
-        <div className="divide-y divide-white/10 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
-          {[latestPost, ...restPosts].map((post) => (
-            <article
-              key={post.id}
-              className="group flex flex-col gap-3 px-6 py-5 md:px-8 md:py-6 hover:bg-white/8 transition-colors md:flex-row md:items-center"
-            >
-              <div className="flex-1 flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between">
-                <div>
-                  <Link href={`/blog/${post.slug || ""}`}>
-                    <h2 className="text-base md:text-lg font-medium text-white group-hover:underline underline-offset-4 decoration-emerald-300/70">
-                      {post.title}
-                    </h2>
-                  </Link>
+          <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post) => {
+              const hasHero =
+                post.heroImage && typeof post.heroImage === "object";
+
+              return (
+                <Link
+                  key={post.id}
+                  href={`/blog/${post.slug || ""}`}
+                  className="group flex flex-col h-full cursor-pointer"
+                >
+                  {hasHero && (
+                    <div className="mb-4">
+                      <Media
+                        resource={post.heroImage as any}
+                        className="w-full h-auto rounded-2xl overflow-hidden bg-neutral-100 border-4 border-white shadow-2xl shadow-neutral-200"
+                      />
+                    </div>
+                  )}
+
+                  <h3 className="text-base lg:text-lg font-medium text-neutral-900 decoration-neutral-400">
+                    {post.title}
+                  </h3>
+
+                  <p className="text-xs md:text-sm text-neutral-500 mt-2 mb-3">
+                    {formatDateTime(
+                      (post.publishedAt as string) ||
+                      (post.createdAt as string)
+                    )}
+                  </p>
+
                   {post.excerpt && (
-                    <p className="mt-1 text-sm text-neutral-300">
+                    <p className="text-sm text-neutral-600 mt-auto">
                       {post.excerpt}
                     </p>
                   )}
-                </div>
-                <p className="text-xs md:text-sm text-neutral-400 whitespace-nowrap">
-                  {formatDateTime(
-                    (post.publishedAt as string) ||
-                    (post.createdAt as string)
-                  )}
-                </p>
-              </div>
-
-              {post.heroImage && typeof post.heroImage === "object" && (
-                <div className="w-full md:w-32 h-40 md:h-24 flex-shrink-0 overflow-hidden rounded-xl border border-white/10">
-                  <Media
-                    resource={post.heroImage}
-                    imgClassName="w-full h-full object-cover"
-                  />
-                </div>
-              )}
-            </article>
-          ))}
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
     </main >
