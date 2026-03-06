@@ -1,4 +1,4 @@
-import { MediaBlock } from "@/blocks/MediaBlock/Component";
+import { MediaBlock } from "@/blocks/landing/MediaBlock/Component";
 import {
   DefaultNodeTypes,
   SerializedBlockNode,
@@ -20,19 +20,19 @@ import type {
   PrivacyPolicyBlock as PrivacyPolicyBlockProps,
   ContactBlock as ContactBlockProps,
 } from "@/payload-types";
-import { CallToActionBlock } from "@/blocks/CallToAction/Component";
+import { CallToActionBlock } from "@/blocks/landing/CallToAction/Component";
 import { cn } from "@/utilities/ui";
 
 type NodeTypes =
   | DefaultNodeTypes
   | SerializedBlockNode<
-      | CTABlockProps
-      | MediaBlockProps
-      | CodeBlockProps
-      | MainHeroBlockProps
-      | PrivacyPolicyBlockProps
-      | ContactBlockProps
-    >;
+    | CTABlockProps
+    | MediaBlockProps
+    | CodeBlockProps
+    | MainHeroBlockProps
+    | PrivacyPolicyBlockProps
+    | ContactBlockProps
+  >;
 
 const internalDocToHref = ({ linkNode }: { linkNode: SerializedLinkNode }) => {
   const { value, relationTo } = linkNode.fields.doc!;

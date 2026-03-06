@@ -11,7 +11,7 @@ import {
   lexicalEditor,
 } from "@payloadcms/richtext-lexical";
 
-import { linkGroup } from "../../fields/linkGroup";
+import { linkGroup } from "../../../fields/linkGroup";
 
 export const PrivacyPolicy: Block = {
   slug: "privacyPolicy",

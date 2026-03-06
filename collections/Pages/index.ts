@@ -2,24 +2,25 @@ import type { CollectionConfig } from "payload";
 
 import { authenticated } from "../../access/authenticated";
 import { authenticatedOrPublished } from "../../access/authenticatedOrPublished";
-import { CallToAction } from "../../blocks/CallToAction/config";
+import { CallToAction } from "../../blocks/landing/CallToAction/config";
 import { Content } from "../../blocks/Content/config";
 import { FormBlock } from "../../blocks/Form/config";
-import { MediaBlock } from "../../blocks/MediaBlock/config";
-import { MainHero } from "../../blocks/MainHero/config";
-import { PrivacyPolicy } from "../../blocks/PrivacyPolicy/config";
-import { VideoBlock } from "@/blocks/VideoBlock/config";
+import { MediaBlock } from "../../blocks/landing/MediaBlock/config";
+import { MainHero } from "../../blocks/landing/MainHero/config";
+import { PrivacyPolicy } from "../../blocks/landing/PrivacyPolicy/config";
+import { VideoBlock } from "@/blocks/landing/VideoBlock/config";
 import { slugField } from "@/fields/slug";
 import { populatePublishedAt } from "../../hooks/populatePublishedAt";
 import { generatePreviewPath } from "../../utilities/generatePreviewPath";
 import { revalidateDelete, revalidatePage } from "./hooks/revalidatePage";
-import { ContactBlock } from "@/blocks/ContactBlock/config";
-import { BannerGreen } from "@/blocks/BannerGreen/config";
-import { CustomerStory } from "@/blocks/CustomerStory/config";
-import { ClientMarquee } from "@/blocks/ClientMarquee/config";
-import { ServicesBlock } from "@/blocks/Services/config";
-import { MainLinksBlock } from "@/blocks/MainLinks/config";
-import { CTABannerBlock } from "@/blocks/CTABanner/config";
+import { ContactBlock } from "@/blocks/landing/ContactBlock/config";
+import { BannerGreen } from "@/blocks/landing/BannerGreen/config";
+import { CustomerStory } from "@/blocks/landing/CustomerStory/config";
+import { ClientMarquee } from "@/blocks/landing/ClientMarquee/config";
+import { ServicesBlock } from "@/blocks/landing/Services/config";
+import { MainLinksBlock } from "@/blocks/landing/MainLinks/config";
+import { CTABannerBlock } from "@/blocks/landing/CTABanner/config";
+import { CareersHero } from "@/blocks/careers/CareersHero/config";
 import {
   MetaDescriptionField,
   MetaImageField,
@@ -96,6 +97,7 @@ export const Pages: CollectionConfig<"pages"> = {
                 ServicesBlock,
                 MainLinksBlock,
                 CTABannerBlock,
+                CareersHero,
               ],
               required: true,
               admin: {

@@ -1,6 +1,6 @@
 import type { Block } from "payload";
 
-import { link } from "../../fields/link";
+import { link } from "../../../fields/link";
 
 export const MainLinksBlock: Block = {
   slug: "mainLinks",

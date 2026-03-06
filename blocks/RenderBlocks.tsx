@@ -1,20 +1,21 @@
 import React, { Fragment } from "react";
 
 import type { Page } from "@/payload-types";
-import { CallToActionBlock } from "@/blocks/CallToAction/Component";
+import { CallToActionBlock } from "@/blocks/landing/CallToAction/Component";
 import { ContentBlock } from "@/blocks/Content/Component";
 import { FormBlock } from "@/blocks/Form/Component";
-import { MediaBlock } from "@/blocks/MediaBlock/Component";
-import { MainHeroBlock } from "@/blocks/MainHero/Component";
-import { PrivacyPolicyBlock } from "@/blocks/PrivacyPolicy/Component";
-import { VideoBlock } from "@/blocks/VideoBlock/Component";
-import { ContactBlock } from "@/blocks/ContactBlock/Component";
-import { BannerGreenBlock } from "@/blocks/BannerGreen/Component";
-import { CustomerStoryBlock } from "@/blocks/CustomerStory/Component";
-import { ClientMarqueeBlock } from "@/blocks/ClientMarquee/Component";
-import { ServicesBlock } from "@/blocks/Services/Component";
-import { MainLinksBlock } from "@/blocks/MainLinks/Component";
-import { CTABannerBlock } from "@/blocks/CTABanner/Component";
+import { MediaBlock } from "@/blocks/landing/MediaBlock/Component";
+import { MainHeroBlock } from "@/blocks/landing/MainHero/Component";
+import { PrivacyPolicyBlock } from "@/blocks/landing/PrivacyPolicy/Component";
+import { VideoBlock } from "@/blocks/landing/VideoBlock/Component";
+import { ContactBlock } from "@/blocks/landing/ContactBlock/Component";
+import { BannerGreenBlock } from "@/blocks/landing/BannerGreen/Component";
+import { CustomerStoryBlock } from "@/blocks/landing/CustomerStory/Component";
+import { ClientMarqueeBlock } from "@/blocks/landing/ClientMarquee/Component";
+import { ServicesBlock } from "@/blocks/landing/Services/Component";
+import { MainLinksBlock } from "@/blocks/landing/MainLinks/Component";
+import { CTABannerBlock } from "@/blocks/landing/CTABanner/Component";
+import { CareersHeroBlock } from "@/blocks/careers/CareersHero/Component";
 const blockComponents = {
   content: ContentBlock,
   mainHero: MainHeroBlock,
@@ -30,6 +31,7 @@ const blockComponents = {
   services: ServicesBlock,
   mainLinks: MainLinksBlock,
   ctaBanner: CTABannerBlock,
+  careersHero: CareersHeroBlock,
 };
 
 export const RenderBlocks: React.FC<{
