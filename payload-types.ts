@@ -848,6 +848,10 @@ export interface Post {
   id: string;
   title: string;
   excerpt?: string | null;
+  /**
+   * If set, this date will be shown and used for sorting instead of the publish date.
+   */
+  displayDate?: string | null;
   heroImage?: (string | null) | Media;
   categories?: (string | Category)[] | null;
   content: {
@@ -1450,6 +1454,7 @@ export interface AboutTeamBlockSelect<T extends boolean = true> {
 export interface PostsSelect<T extends boolean = true> {
   title?: T;
   excerpt?: T;
+  displayDate?: T;
   heroImage?: T;
   categories?: T;
   content?: T;

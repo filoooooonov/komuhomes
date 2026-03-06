@@ -30,6 +30,16 @@ export const Posts: CollectionConfig<"posts"> = {
       label: "Excerpt",
     },
     {
+      name: "displayDate",
+      type: "date",
+      label: "Display date (optional)",
+      admin: {
+        description:
+          "If set, this date will be shown and used for sorting instead of the publish date.",
+        position: "sidebar",
+      },
+    },
+    {
       name: "heroImage",
       label: "Hero image",
       type: "upload",

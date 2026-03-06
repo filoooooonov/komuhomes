@@ -71,7 +71,8 @@ export default async function BlogPostPage({
 
   if (!post) notFound();
 
-  const publishedAt =
+  const displayDate =
+    (post.displayDate as string | null) ??
     (post.publishedAt as string | null) ??
     (post.createdAt as string | null) ??
     "";
@@ -95,9 +96,9 @@ export default async function BlogPostPage({
           <h1 className="text-2xl! md:text-4xl! font-medium text-white">
             {post.title}
           </h1>
-          {publishedAt && (
+          {displayDate && (
             <p className="text-xs md:text-sm text-neutral-400">
-              {formatDateTime(publishedAt)}
+              {formatDateTime(displayDate)}
             </p>
           )}
         </header>

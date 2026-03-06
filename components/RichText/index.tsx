@@ -48,6 +48,38 @@ const jsxConverters: JSXConvertersFunction<NodeTypes> = ({
 }) => ({
   ...defaultConverters,
   ...LinkJSXConverter({ internalDocToHref }),
+  // Custom render for inline uploads so we can show media captions
+  // @ts-expect-error - defaultConverters type does not expose upload explicitly
+  upload: (args) => {
+    // Render the default upload (image)
+    // @ts-expect-error - passthrough to default converter
+    const image = defaultConverters.upload ? defaultConverters.upload(args) : null;
+
+    const node: any = args.node;
+    const media =
+      node?.fields?.value ??
+      node?.fields?.upload ??
+      node?.value ??
+      null;
+
+    const caption = media && typeof media === "object" ? media.caption : null;
+
+    if (!caption) {
+      return image;
+    }
+
+    return (
+      <figure className="my-8">
+        {image}
+        <ConvertRichText
+          // Caption is a richText field on Media
+          data={caption as any}
+          converters={defaultConverters as any}
+          className="mt-2 text-sm text-neutral-500"
+        />
+      </figure>
+    );
+  },
   blocks: {
     mediaBlock: ({ node }) => (
       <MediaBlock

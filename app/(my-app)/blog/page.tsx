@@ -21,10 +21,21 @@ async function getPosts(): Promise<Post[]> {
     limit: 100,
     pagination: false,
     overrideAccess: draft,
-    sort: "-publishedAt",
   });
 
-  return (result.docs || []) as Post[];
+  const docs = (result.docs || []) as Post[];
+
+  const getSortDate = (p: Post): string =>
+    (p.displayDate as string) ||
+    (p.publishedAt as string) ||
+    (p.createdAt as string) ||
+    "";
+
+  return docs.sort((a, b) => {
+    const dateA = getSortDate(a);
+    const dateB = getSortDate(b);
+    return new Date(dateB).getTime() - new Date(dateA).getTime();
+  });
 }
 
 export const metadata: Metadata = {
@@ -51,6 +62,13 @@ export default async function BlogPage() {
   }
 
   const [latestPost, ...restPosts] = posts;
+  const getDisplayDate = (post: Post): string => {
+    const date =
+      (post.displayDate as string) ||
+      (post.publishedAt as string) ||
+      (post.createdAt as string);
+    return date ? formatDateTime(date) : "";
+  };
 
   return (
     <main className="pb-[var(--footer-height-mobile)] md:pb-[var(--footer-height-desktop)] space-y-16">
@@ -71,10 +89,7 @@ export default async function BlogPage() {
                   </p>
                   <p className="text-white/60!">·</p>
                   <p className="text-xs md:text-sm uppercase text-white/40!">
-                    {formatDateTime(
-                      (latestPost.publishedAt as string) ||
-                      (latestPost.createdAt as string)
-                    )}
+                    {getDisplayDate(latestPost)}
                   </p>
                 </div>
                 <div className="flex flex-col gap-3 md:items-start md:justify-between">
@@ -145,10 +160,7 @@ export default async function BlogPage() {
                   </h3>
 
                   <p className="text-xs md:text-sm text-neutral-500 mt-2 mb-3">
-                    {formatDateTime(
-                      (post.publishedAt as string) ||
-                      (post.createdAt as string)
-                    )}
+                    {getDisplayDate(post)}
                   </p>
 
                   {post.excerpt && (

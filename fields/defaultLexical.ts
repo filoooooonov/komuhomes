@@ -8,6 +8,7 @@ import {
   UnderlineFeature,
   FixedToolbarFeature,
   InlineToolbarFeature,
+  UploadFeature,
   lexicalEditor,
   type LinkFields,
 } from "@payloadcms/richtext-lexical";
@@ -17,6 +18,7 @@ export const defaultLexical = lexicalEditor({
     ...defaultFeatures,
     FixedToolbarFeature(),
     InlineToolbarFeature(),
+    UploadFeature(),
     HeadingFeature({
       enabledHeadingSizes: ["h2", "h3", "h4", "h5", "h6"],
     }),
