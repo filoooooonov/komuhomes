@@ -43,6 +43,8 @@ export const metadata: Metadata = {
   description: "Latest insights and updates from KomuHomes.",
 };
 
+export const revalidate = 60; // Re-generate blog page at most once per 60 seconds
+
 export default async function BlogPage() {
   const posts = await getPosts();
 
