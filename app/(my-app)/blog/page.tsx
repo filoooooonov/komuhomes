@@ -140,7 +140,7 @@ export default async function BlogPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-8 gap-y-12 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => {
               const hasHero =
                 post.heroImage && typeof post.heroImage === "object";
