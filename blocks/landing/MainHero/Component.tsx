@@ -89,6 +89,7 @@ export const MainHeroBlock: React.FC<MainHeroProps> = ({
               resource={image}
               fill
               priority
+              size="100vw"
               className="w-full h-full object-cover"
               pictureClassName="relative block size-full"
               imgClassName="object-cover"
