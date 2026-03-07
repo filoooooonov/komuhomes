@@ -9,7 +9,8 @@ export const MainHeroBlock: React.FC<MainHeroProps> = ({
   title,
   mainText,
   mainCTAText,
-  image
+  image,
+  mainCTALink
 }) => {
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -39,7 +40,7 @@ export const MainHeroBlock: React.FC<MainHeroProps> = ({
         <h1 className="max-w-3xl text-3xl! md:text-5xl! mt-80 md:mt-0">{title}</h1>
         <div className="space-y-6">
           <p className="font-medium md:max-w-1/4">{mainText}</p>
-          <ButtonMain text={mainCTAText} />
+          <ButtonMain text={mainCTAText} link={mainCTALink} />
         </div>
       </div>
     </main>

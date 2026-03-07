@@ -38,6 +38,12 @@ export const MainHero: Block = {
       required: false,
       label: "Background Image",
     },
+    {
+      name: "mainCTALink",
+      type: "text",
+      required: true,
+      label: "Main CTA Button Link",
+    },
   ],
   labels: {
     singular: "Main Hero",
