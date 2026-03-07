@@ -11,7 +11,7 @@ import { getPayload } from "payload";
 
 import { Media } from "@/components/Media";
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { CMSLink } from "@/components/Link";
 
 function getLinkType(link: MainLinksBlockProps["links"][number]): "blog" | "careers" | null {
   const title = (link.title || "").toLowerCase();
@@ -103,35 +103,41 @@ export async function MainLinksBlock({ links }: MainLinksBlockProps) {
         const subtitle = buildSubtitle({ link, postsCount, careersCount });
 
         return (
-          <div key={link.id} className="flex flex-col l">
-            <div className="relative bg-neutral-100 rounded-3xl border-4 border-white  h-60 md:h-125 shadow-2xl shadow-neutral-200 w-full overflow-hidden">
-              {link.image && (
-                <Media
-                  resource={link.image}
-                  fill
-                  className="relative size-full"
-                  pictureClassName="relative block size-full"
-                  imgClassName="object-cover"
-                />
-              )}
-            </div>
-            <div className="pt-6 flex  gap-3 flex-row items-center justify-between">
-              <p className="text-black! font-medium text-3xl!">{link.title}</p>
-              <Link
-                href={link.link?.url || ""}
-                className="bg-white shadow-lg shadow-neutral-100 rounded-full w-12 h-12 p-2 cursor-pointer flex justify-center items-center"
-              >
-                <ArrowRight />
-              </Link>
-            </div>
+          link.link && (
+            <CMSLink
+              key={link.id}
+              {...link.link}
+              appearance="inline"
+              className="group flex flex-col cursor-pointer l"
+            >
+              <div className="relative bg-neutral-100 rounded-3xl border-4 border-white h-60 md:h-125 shadow-2xl shadow-neutral-200 w-full overflow-hidden">
+                {link.image && (
+                  <Media
+                    resource={link.image}
+                    fill
+                    className="relative size-full"
+                    pictureClassName="relative block size-full"
+                    imgClassName="object-cover"
+                  />
+                )}
+              </div>
+              <div className="pt-6 flex gap-3 flex-row items-center justify-between">
+                <p className="text-black! font-medium text-3xl!">{link.title}</p>
+                <span className="relative bg-white shadow-lg shadow-neutral-100 rounded-full w-12 h-12 p-2 flex justify-center items-center overflow-hidden">
+                  <ArrowRight className="w-5 h-5 absolute inset-0 m-auto transform transition-all duration-300 group-hover:translate-x-3 group-hover:opacity-0" />
+                  <ArrowRight className="w-5 h-5 absolute inset-0 m-auto transform -translate-x-4 opacity-0 transition-all duration-300 group-hover:delay-150 group-hover:translate-x-0 group-hover:opacity-100" />
+                </span>
+              </div>
 
-            {subtitle && (
-              <p className="text-sm flex items-center gap-2">
-                <span className="bg-green block rounded-full w-2 h-2"></span>
-                {subtitle}
-              </p>
-            )}
-          </div>
+              {subtitle && (
+                <p className="text-sm flex items-center gap-2">
+                  <span className="bg-green block rounded-full w-2 h-2"></span>
+                  {subtitle}
+                </p>
+              )}
+            </CMSLink>
+          )
+
         );
       })}
     </section>
