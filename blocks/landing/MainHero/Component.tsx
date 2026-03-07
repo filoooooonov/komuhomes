@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useState } from "react";
 import type { MainHeroBlock as MainHeroProps } from "@/payload-types";
 import ButtonMain from "@/components/ui/ButtonMain";
 import bg from "@/public/thomas-drouault-jRvwDH_Xqzc-unsplash.jpg"
@@ -10,29 +12,52 @@ export const MainHeroBlock: React.FC<MainHeroProps> = ({
   mainText,
   mainCTAText,
   image,
-  mainCTALink
+  mainCTALink,
 }) => {
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      window.scrollTo({
-        top: element.offsetTop - 80,
-        behavior: "smooth",
-      });
-    }
-  };
+  const [parallaxOffset, setParallaxOffset] = useState(0);
 
+  useEffect(() => {
+    let ticking = false;
+
+    function handleScroll() {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrollY = window.scrollY || window.pageYOffset || 0;
+          const offset = Math.min(scrollY * 0.05, 100);
+          setParallaxOffset(offset);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
   return (
     <main className="relative h-screen px-4 lg:px-20">
       {image && (
-        <Media
-          resource={image}
-          fill
-          priority
-          className="absolute -top-52 lg:top-0 left-0 w-full h-full object-cover z-0 select-none"
-          pictureClassName="relative block size-full"
-          imgClassName="object-cover"
-        />
+        <div className="absolute -top-52 lg:top-0 left-0 w-full h-full z-0 select-none overflow-hidden">
+          <div
+            className="size-full origin-center"
+            style={{
+              transform: `translateY(${parallaxOffset * -1}px) scale(1.15)`,
+              willChange: "transform",
+            }}
+          >
+            <Media
+              resource={image}
+              fill
+              priority
+              className="w-full h-full object-cover"
+              pictureClassName="relative block size-full"
+              imgClassName="object-cover"
+            />
+          </div>
+        </div>
       )}
 
       <div className="bg-gradient-to-t lg:bg-gradient-to-r from-background from-70% lg:from-50% to-transparent absolute bottom-0 left-0 w-full h-full z-10"></div>
