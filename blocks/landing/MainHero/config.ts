@@ -32,17 +32,17 @@ export const MainHero: Block = {
       label: "Main CTA Button Text",
     },
     {
+      name: "mainCTALink",
+      type: "text",
+      required: true,
+      label: "Main CTA Button Link",
+    },
+    {
       name: "image",
       type: "upload",
       relationTo: "media",
       required: false,
       label: "Background Image",
-    },
-    {
-      name: "mainCTALink",
-      type: "text",
-      required: true,
-      label: "Main CTA Button Link",
     },
   ],
   labels: {
