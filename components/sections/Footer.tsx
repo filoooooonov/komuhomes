@@ -65,19 +65,21 @@ export function Footer() {
             <ul className="space-y-2 text-neutral-200">
               <li>
                 <Link
-                  href="/privacy-policy"
+                  href="/privacy"
                   className="cursor-pointer hover:text-white transition-colors"
                 >
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/code-of-conduct"
+                <a
+                  href="https://cdn.prod.website-files.com/64c75adfc70ad5f078d4f8b2/66b9f18c8027922595af3bf2_Komu_Code_of_Conduct.pdf"
+                  target="_blank"
+                  rel="noreferrer"
                   className="cursor-pointer hover:text-white transition-colors"
                 >
                   Code of Conduct
-                </Link>
+                </a>
               </li>
               <li>
                 <a
