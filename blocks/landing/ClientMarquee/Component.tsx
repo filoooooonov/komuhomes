@@ -29,13 +29,14 @@ export const ClientMarqueeBlock: React.FC<ClientMarqueeBlockProps> = ({
           {clients?.map((client) => (
             <div key={client.id} className="flex items-center px-0 md:px-6">
               {client.image && (
-                <div className="relative h-20 lg:h-42 w-42 px-6">
+                <div className="relative h-20 lg:h-48 w-48 px-6">
                   <Media
                     resource={client.image}
                     fill
                     className="relative size-full"
                     pictureClassName="relative block size-full"
-                    imgClassName="object-contain"
+                    imgClassName="object-contain brightness-0 grayscale transition-opacity duration-300 hover:opacity-70"
+
                   />
                 </div>
               )}
