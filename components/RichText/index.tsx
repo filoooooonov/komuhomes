@@ -111,7 +111,7 @@ export default function RichText(props: Props) {
         {
           container: enableGutter,
           "max-w-none": !enableGutter,
-          "mx-auto prose md:prose-md dark:prose-invert": enableProse,
+          "mx-auto prose md:prose-md dark:prose-invert prose-p:mb-5 md:prose-p:mb-6 prose-p:py-1 md:prose-p:py-1.5 prose-ul:my-5 prose-li:my-1.5 prose-li:marker:text-emerald-500": enableProse,
         },
         className
       )}

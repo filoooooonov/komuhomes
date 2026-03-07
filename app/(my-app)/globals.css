@@ -54,3 +54,30 @@ p {
 .button_main {
   @apply bg-green px-4 py-2 rounded-full text-white flex;
 }
+
+/* Rich text defaults */
+.payload-richtext p {
+  @apply my-3 py-0.5;
+}
+
+.payload-richtext ul,
+.payload-richtext ol {
+  @apply my-4 pl-6;
+  list-style-position: outside;
+}
+
+.payload-richtext ul {
+  list-style-type: disc;
+}
+
+.payload-richtext ol {
+  list-style-type: decimal;
+}
+
+.payload-richtext li {
+  @apply my-1;
+}
+
+.payload-richtext li::marker {
+  color: #15803d; /* emerald-700 */
+}
