@@ -5,11 +5,13 @@ import React, { useState } from "react";
 import type { Media as MediaType, ServicesBlock as ServicesBlockProps } from "@/payload-types";
 
 import { Media as MediaComponent } from "@/components/Media";
+import RichText from "@/components/RichText";
+import type { DefaultTypedEditorState } from "@payloadcms/richtext-lexical";
 
 type ServiceItem = {
   id?: string | null;
   title: string;
-  description: string;
+  description: DefaultTypedEditorState | null;
   image?: string | MediaType | null;
 };
 
@@ -70,9 +72,13 @@ export const ServicesBlock: React.FC<ServicesBlockComponentProps> = ({
                     }}
                   >
                     <div className="overflow-hidden">
-                      <p className="pb-4 lg:pb-5 text-white/80 text-sm lg:text-sm max-w-3/4 leading-relaxed">
-                        {service.description}
-                      </p>
+                      {service.description && (
+                        <RichText
+                          data={service.description}
+                          enableGutter={false}
+                          className="pb-4 lg:pb-5 text-sm lg:text-sm leading-relaxed"
+                        />
+                      )}
                     </div>
                   </div>
                 </div>

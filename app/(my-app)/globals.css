@@ -57,7 +57,7 @@ p {
 
 /* Rich text defaults */
 .payload-richtext p {
-  @apply my-3 py-0.5;
+  @apply my-1.5 py-0.5 text-black/70;
 }
 
 .payload-richtext ul,

@@ -7,8 +7,6 @@ import {
   lexicalEditor,
 } from "@payloadcms/richtext-lexical";
 
-import { linkGroup } from "../../../fields/linkGroup";
-
 export const ServicesBlock: Block = {
   slug: "services",
   interfaceName: "ServicesBlock",
@@ -27,7 +25,19 @@ export const ServicesBlock: Block = {
         },
         {
           name: "description",
-          type: "textarea",
+          type: "richText",
+          editor: lexicalEditor({
+            features: ({ defaultFeatures }) => {
+              return [
+                ...defaultFeatures,
+                HeadingFeature({
+                  enabledHeadingSizes: ["h3", "h4"],
+                }),
+                FixedToolbarFeature(),
+                InlineToolbarFeature(),
+              ];
+            },
+          }),
           required: true,
           label: "Description",
         },
