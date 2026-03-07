@@ -41,19 +41,17 @@ export const ServicesBlock: React.FC<ServicesBlockComponentProps> = ({
             {services.map((service, index) => {
               const isOpen = openIndex === index;
               return (
-                <div
+                <button
                   key={service.id ?? index}
-                  className="border-b cursor-pointer border-neutral-200 last:border-b-0"
+                  type="button"
+                  onClick={() => setOpenIndex(index)}
+                  aria-expanded={isOpen}
+                  aria-controls={`service-content-${index}`}
+                  id={`service-trigger-${index}`}
+                  className="border-b pb-4 text-left cursor-pointer border-neutral-200 last:border-b-0"
                   role="listitem"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setOpenIndex(index)}
-                    className="w-full py-4 lg:py-5 flex items-center cursor-pointer justify-between gap-4 text-left group"
-                    aria-expanded={isOpen}
-                    aria-controls={`service-content-${index}`}
-                    id={`service-trigger-${index}`}
-                  >
+                  <div className="w-full pt-4 lg:pt-5 flex cursor-pointer flex-col gap-0 text-left group">
                     <span
                       className={`text-base lg:text-2xl font-medium transition-colors ${isOpen ? "text-neutral-900" : "text-neutral-400 group-hover:text-neutral-800"
                         }`}
@@ -61,7 +59,8 @@ export const ServicesBlock: React.FC<ServicesBlockComponentProps> = ({
                       {service.title}
                     </span>
 
-                  </button>
+
+                  </div>
                   <div
                     id={`service-content-${index}`}
                     role="region"
@@ -72,16 +71,17 @@ export const ServicesBlock: React.FC<ServicesBlockComponentProps> = ({
                     }}
                   >
                     <div className="overflow-hidden">
+                      <span className="italic text-sm ">enhanced by technology</span>
                       {service.description && (
                         <RichText
                           data={service.description}
                           enableGutter={false}
-                          className="pb-4 lg:pb-5 text-sm lg:text-sm leading-relaxed"
+                          className="pb-4 lg:pb-5 mt-4 text-sm lg:text-sm leading-relaxed"
                         />
                       )}
                     </div>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
