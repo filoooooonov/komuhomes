@@ -17,7 +17,7 @@ export const ClientMarqueeBlock: React.FC<ClientMarqueeBlockProps> = ({
       </div>
       <div className="relative w-full md:w-[80%]">
 
-        <div className="hidden md:blockbg-gradient-to-r from-background via-transparent to-background absolute top-0 left-0 w-full h-full z-10"></div>
+        <div className="hidden md:block bg-gradient-to-r from-background via-transparent to-background absolute top-0 left-0 w-full h-full z-10"></div>
         <Marquee
           speed={35}
           className="flex items-center gap-8"

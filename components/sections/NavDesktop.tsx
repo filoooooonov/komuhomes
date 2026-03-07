@@ -35,8 +35,8 @@ export function NavDesktop({
           opacity: isVideoInView ? 0 : 1,
         }}
         transition={{ duration: 0.4, ease: "easeOut" }}
-        className={`absolute text-xl font-medium left-6 px-4 py-2 max-w-4xl ${isMobileMenuOpen ? "bg-background" : "bg-background/90"
-          } backdrop-blur-md lg:rounded-full z-[999] `}
+        className={`absolute text-xl font-medium left-6 px-5 py-3 max-w-4xl ${isMobileMenuOpen ? "bg-background" : "bg-background/70"
+          } backdrop-blur-sm lg:rounded-full z-[999] `}
       >
         <Logo className="w-32" />
       </motion.div>
@@ -49,7 +49,7 @@ export function NavDesktop({
           opacity: isVideoInView ? 0 : 1,
         }}
         transition={{ duration: 0.45, ease: "easeOut" }}
-        className={`absolute md:right-6 max-w-4xl ${isMobileMenuOpen ? "bg-background" : "bg-background/90"
+        className={`absolute md:right-6 max-w-4xl ${isMobileMenuOpen ? "bg-background" : "bg-background/70"
           } backdrop-blur-md lg:rounded-full z-[999] `}
       >
         <div className="flex justify-between items-center py-3 md:py-3 gap-4 px-4 md:px-3">
