@@ -150,7 +150,9 @@ export default async function BlogPage() {
                     <div className="mb-4">
                       <Media
                         resource={post.heroImage as any}
-                        className="w-full h-auto rounded-2xl overflow-hidden bg-neutral-100 border-4 border-white shadow-2xl shadow-neutral-200"
+                        pictureClassName="w-full h-full"
+                        imgClassName="w-full h-full object-cover"
+                        className="w-full h-60 rounded-2xl overflow-hidden bg-neutral-100 border-4 border-white shadow-2xl shadow-neutral-200"
                       />
                     </div>
                   )}
@@ -164,7 +166,7 @@ export default async function BlogPage() {
                   </p>
 
                   {post.excerpt && (
-                    <p className="text-sm text-neutral-600 mt-auto">
+                    <p className="text-sm text-neutral-600">
                       {post.excerpt}
                     </p>
                   )}
