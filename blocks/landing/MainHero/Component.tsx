@@ -63,7 +63,7 @@ export const MainHeroBlock: React.FC<MainHeroProps> = ({
       <div className="bg-gradient-to-t lg:bg-gradient-to-r from-background from-70% lg:from-50% to-transparent absolute bottom-0 left-0 w-full h-full z-10"></div>
       {/* Desktop */}
       <div className="hidden lg:flex pt-40 pb-20 h-full flex-col justify-between relative z-20">
-        <h1 className="max-w-3xl text-3xl! lg:text-5xl! mt-80 lg:mt-0">{title}</h1>
+        <h1 className="max-w-2xl text-3xl! lg:text-5xl! mt-80 lg:mt-0">{title}</h1>
         <div className="space-y-6">
           <p className="font-medium lg:max-w-1/3">{mainText}</p>
           <ButtonMain text={mainCTAText} link={mainCTALink} />
