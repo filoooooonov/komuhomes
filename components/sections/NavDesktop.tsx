@@ -90,7 +90,7 @@ export function NavDesktop({
               ))}
             </div>
           </div>
-          <ButtonMain text="Book a demo" />
+          <ButtonMain text="Get in touch" link="mailto:elias@komuhomes.com" />
         </div>
       </motion.div>
     </div>
