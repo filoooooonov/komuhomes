@@ -184,6 +184,7 @@ export interface MainHeroBlock {
   mainText: string;
   mainCTAText: string;
   image?: (string | null) | Media;
+  mainCTALink: string;
   id?: string | null;
   blockName?: string | null;
   blockType: 'mainHero';
@@ -775,6 +776,7 @@ export interface CTABannerBlock {
   title: string;
   ctaText: string;
   email: string;
+  ctaLink: string;
   image?: (string | null) | Media;
   id?: string | null;
   blockName?: string | null;
@@ -1171,6 +1173,7 @@ export interface MainHeroBlockSelect<T extends boolean = true> {
   mainText?: T;
   mainCTAText?: T;
   image?: T;
+  mainCTALink?: T;
   id?: T;
   blockName?: T;
 }
@@ -1386,6 +1389,7 @@ export interface CTABannerBlockSelect<T extends boolean = true> {
   title?: T;
   ctaText?: T;
   email?: T;
+  ctaLink?: T;
   image?: T;
   id?: T;
   blockName?: T;
