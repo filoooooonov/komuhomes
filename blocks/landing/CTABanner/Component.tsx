@@ -14,8 +14,8 @@ export const CTABannerBlock: React.FC<CTABannerBlockProps> = ({
 }) => {
   return (
     <section className="px-4 lg:px-20 py-20 flex flex-col lg:flex-row justify-between w-full gap-10 lg:gap-0">
-      <div className="w-full lg:w-1/2 flex items-start lg:items-center flex-col">
-        <div className="h-full">
+      <div className="w-full lg:w-1/2 flex items-start lg:items-center justify-center flex-col">
+        <div className="">
           <h2 className="text-4xl font-medium mb-8">{title}</h2>
           <ButtonMain text={ctaText} link={ctaLink} />
         </div>
