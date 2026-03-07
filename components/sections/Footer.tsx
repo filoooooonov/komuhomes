@@ -93,19 +93,21 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="pt-6 text-xs text-neutral-400 md:flex md:items-center md:justify-between md:gap-4">
+        <div className="pt-6 text-sm md:flex md:items-center md:justify-between md:gap-4">
           <p className="text-neutral-300!">© 2026 Intu Enterprises Oy. All rights reserved.</p>
 
           <div className="mt-3 flex flex-wrap items-center gap-2 md:mt-0">
-            <span>Website by</span>
+            <span className="text-neutral-300!">Website by</span>
             <a
               href="https://alekseifilonov.com"
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-1 cursor-pointer hover:text-neutral-200 transition-colors"
+              className="group inline-flex items-center cursor-pointer text-neutral-300! hover:text-neutral-200 transition-colors"
             >
-              Aleksei
-              <MdOutlineArrowOutward className="hidden md:block size-4 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-0 group-hover:translate-x-0.5" />
+              <span className="relative inline-flex w-max">
+                Aleksei
+                <MdOutlineArrowOutward className="hidden md:block size-4 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-0 group-hover:translate-x-0.5 absolute -right-5 top-1/2 -translate-y-1/2" />
+              </span>
             </a>
           </div>
         </div>
