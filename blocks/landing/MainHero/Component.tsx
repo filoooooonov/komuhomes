@@ -29,18 +29,30 @@ export const MainHeroBlock: React.FC<MainHeroProps> = ({
           resource={image}
           fill
           priority
-          className="absolute top-0 left-0 w-full h-full object-cover z-0 select-none"
+          className="absolute -top-52 lg:top-0 left-0 w-full h-full object-cover z-0 select-none"
           pictureClassName="relative block size-full"
           imgClassName="object-cover"
         />
       )}
-      {/* <Image src={bg} alt="Background" fill className="absolute top-0 left-0 w-full h-full object-cover z-0 select-none" /> */}
-      <div className="bg-gradient-to-t md:bg-gradient-to-r from-background from-50% to-transparent absolute top-0 left-0 w-full h-full z-10"></div>
-      <div className="pt-40 pb-20 h-full flex flex-col justify-between relative z-20">
-        <h1 className="max-w-3xl text-3xl! md:text-5xl! mt-80 md:mt-0">{title}</h1>
+
+      <div className="bg-gradient-to-t lg:bg-gradient-to-r from-background from-70% lg:from-50% to-transparent absolute bottom-0 left-0 w-full h-full z-10"></div>
+      {/* Desktop */}
+      <div className="hidden lg:flex pt-40 pb-20 h-full flex-col justify-between relative z-20">
+        <h1 className="max-w-3xl text-3xl! lg:text-5xl! mt-80 lg:mt-0">{title}</h1>
         <div className="space-y-6">
-          <p className="font-medium md:max-w-1/4">{mainText}</p>
+          <p className="font-medium lg:max-w-1/4">{mainText}</p>
           <ButtonMain text={mainCTAText} link={mainCTALink} />
+        </div>
+      </div>
+
+      {/* Mobile */}
+      <div className="flex lg:hidden h-full justify-end flex-col relative z-20">
+        <div className="h-[65%]">
+          <h1 className="max-w-3xl text-3xl! mb-20">{title}</h1>
+          <div className="space-y-6">
+            <p className="font-medium lg:max-w-1/4">{mainText}</p>
+            <ButtonMain text={mainCTAText} link={mainCTALink} />
+          </div>
         </div>
       </div>
     </main>

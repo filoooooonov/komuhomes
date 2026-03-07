@@ -98,13 +98,13 @@ export async function MainLinksBlock({ links }: MainLinksBlockProps) {
   }
 
   return (
-    <section className="bg-white px-4 lg:px-20 py-40 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20">
+    <section className="bg-white px-4 lg:px-20 py-40 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20">
       {links.map((link) => {
         const subtitle = buildSubtitle({ link, postsCount, careersCount });
 
         return (
           <div key={link.id} className="flex flex-col l">
-            <div className="relative bg-neutral-100 rounded-3xl border-4 border-white h-125 shadow-2xl shadow-neutral-200 w-full overflow-hidden">
+            <div className="relative bg-neutral-100 rounded-3xl border-4 border-white  h-60 md:h-125 shadow-2xl shadow-neutral-200 w-full overflow-hidden">
               {link.image && (
                 <Media
                   resource={link.image}

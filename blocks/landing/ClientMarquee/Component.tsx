@@ -15,9 +15,9 @@ export const ClientMarqueeBlock: React.FC<ClientMarqueeBlockProps> = ({
       <div className="w-full md:w-[20%] flex items-center justify-center md:justify-start mb-4 lg:mb-0">
         <p className="text-center md:text-left">{description}</p>
       </div>
-      <div className="relative w-[80%]">
+      <div className="relative w-full md:w-[80%]">
 
-        <div className="bg-gradient-to-r from-background via-transparent to-background absolute top-0 left-0 w-full h-full z-10"></div>
+        <div className="hidden md:blockbg-gradient-to-r from-background via-transparent to-background absolute top-0 left-0 w-full h-full z-10"></div>
         <Marquee
           speed={35}
           className="flex items-center gap-8"
@@ -27,7 +27,7 @@ export const ClientMarqueeBlock: React.FC<ClientMarqueeBlockProps> = ({
           loop={0}
         >
           {clients?.map((client) => (
-            <div key={client.id} className="flex items-center px-6">
+            <div key={client.id} className="flex items-center px-0 md:px-6">
               {client.image && (
                 <div className="relative h-20 lg:h-42 w-42 px-6">
                   <Media

@@ -775,8 +775,8 @@ export interface MainLinksBlock {
 export interface CTABannerBlock {
   title: string;
   ctaText: string;
-  email: string;
   ctaLink: string;
+  email: string;
   image?: (string | null) | Media;
   id?: string | null;
   blockName?: string | null;
@@ -1388,8 +1388,8 @@ export interface MainLinksBlockSelect<T extends boolean = true> {
 export interface CTABannerBlockSelect<T extends boolean = true> {
   title?: T;
   ctaText?: T;
-  email?: T;
   ctaLink?: T;
+  email?: T;
   image?: T;
   id?: T;
   blockName?: T;
