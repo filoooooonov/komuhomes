@@ -7,6 +7,7 @@ import { draftMode } from "next/headers";
 
 import { formatDateTime } from "@/utilities/formatDateTime";
 import { Media } from "@/components/Media";
+import ButtonMain from "@/components/ui/ButtonMain";
 
 type Post = RequiredDataFromCollectionSlug<"posts">;
 
@@ -101,11 +102,13 @@ export default async function BlogPage() {
                     </h1>
 
                     {latestPost.excerpt && (
-                      <p className="text-sm md:text-sm text-white/60!">
+                      <p className="text-sm md:text-sm text-white/60! mb-6">
                         {latestPost.excerpt}
                       </p>
                     )}
+
                   </div>
+                  <ButtonMain text="Read more" link={`/blog/${latestPost.slug || ""}`} />
                 </div>
 
               </div>
