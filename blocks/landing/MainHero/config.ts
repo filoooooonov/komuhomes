@@ -36,6 +36,7 @@ export const MainHero: Block = {
       type: "text",
       required: true,
       label: "Main CTA Button Link",
+      defaultValue: "#contact",
     },
     {
       name: "image",

@@ -66,7 +66,7 @@ export const MainHeroBlock: React.FC<MainHeroProps> = ({
         <h1 className="max-w-2xl text-3xl! lg:text-5xl! mt-80 lg:mt-0">{title}</h1>
         <div className="space-y-6">
           <p className="font-medium lg:max-w-1/3">{mainText}</p>
-          <ButtonMain text={mainCTAText} link={mainCTALink} />
+          <ButtonMain text={mainCTAText} link="#contact" />
         </div>
       </div>
 
@@ -76,7 +76,7 @@ export const MainHeroBlock: React.FC<MainHeroProps> = ({
           <h1 className="max-w-3xl text-3xl! mb-20">{title}</h1>
           <div className="space-y-6">
             <p className="font-medium lg:max-w-1/4">{mainText}</p>
-            <ButtonMain text={mainCTAText} link={mainCTALink} />
+            <ButtonMain text={mainCTAText} link="#contact" />
           </div>
         </div>
       </div>

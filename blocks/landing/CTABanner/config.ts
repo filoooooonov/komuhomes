@@ -30,6 +30,7 @@ export const CTABannerBlock: Block = {
       type: "text",
       required: true,
       label: "CTA Button Link",
+      defaultValue: "#contact",
     },
     {
       name: "email",
