@@ -26,13 +26,6 @@ export const CTABannerBlock: Block = {
       label: "CTA Button Text",
     },
     {
-      name: "ctaLink",
-      type: "text",
-      required: true,
-      label: "CTA Button Link",
-      defaultValue: "#contact",
-    },
-    {
       name: "email",
       type: "email",
       required: true,

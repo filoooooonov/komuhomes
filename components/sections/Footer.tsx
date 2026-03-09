@@ -18,7 +18,7 @@ export function Footer() {
                 href="mailto:hello@komuhomes.com"
                 className="block cursor-pointer text-neutral-200 hover:text-white transition-colors"
               >
-                hello@komuhomes.com
+                help@komuhomes.com
               </a>
               <p className="text-neutral-300!">+358 44 744 2971</p>
             </div>
