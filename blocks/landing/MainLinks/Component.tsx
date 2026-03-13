@@ -83,7 +83,13 @@ export async function MainLinksBlock({ links }: MainLinksBlockProps) {
         ? postsResult.docs.length
         : 0;
 
-  const careersPage = (careersResult.docs?.[0] || null) as Page | null;
+  const careersDocs = Array.isArray(careersResult)
+    ? careersResult
+    : Array.isArray(careersResult?.docs)
+      ? careersResult.docs
+      : [];
+
+  const careersPage = (careersDocs[0] || null) as Page | null;
 
   let careersCount = 0;
 

@@ -791,6 +791,7 @@ export interface CTABannerBlock {
   ctaText: string;
   email: string;
   image?: (string | null) | Media;
+  personRole: string;
   id?: string | null;
   blockName?: string | null;
   blockType: 'ctaBanner';
@@ -1403,6 +1404,7 @@ export interface CTABannerBlockSelect<T extends boolean = true> {
   ctaText?: T;
   email?: T;
   image?: T;
+  personRole?: T;
   id?: T;
   blockName?: T;
 }

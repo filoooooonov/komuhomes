@@ -10,6 +10,7 @@ export const CTABannerBlock: React.FC<CTABannerBlockProps> = ({
   ctaText,
   email,
   image,
+  personRole,
 }) => {
   return (
     <section
@@ -19,7 +20,7 @@ export const CTABannerBlock: React.FC<CTABannerBlockProps> = ({
       <div className="w-full lg:w-1/2 flex items-start lg:items-center justify-center flex-col">
         <div className="">
           <h2 className="text-4xl font-medium mb-8">{title}</h2>
-          <ButtonMain text={ctaText} link={`mailto:${email}`} />
+          {/* <ButtonMain text={ctaText} link={`mailto:${email}`} /> */}
         </div>
       </div>
       <div className="w-full lg:w-auto">
@@ -35,6 +36,7 @@ export const CTABannerBlock: React.FC<CTABannerBlockProps> = ({
 
 
         </div>
+        <p className="text-lg font-medium">{personRole}</p>
         <p>Questions? Send us a message!</p>
         <a href={`mailto:${email}`} className="underline text-green">{email}</a>
       </div>

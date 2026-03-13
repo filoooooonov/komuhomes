@@ -37,7 +37,13 @@ export const CTABannerBlock: Block = {
       type: "upload",
       relationTo: "media",
       required: false,
-      label: "Image",
+      label: "Photo of the contact person",
+    },
+    {
+      name: "personRole",
+      type: "text",
+      required: true,
+      label: "Role of the contact person",
     },
   ],
   labels: {
