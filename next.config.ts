@@ -9,6 +9,9 @@ import { NextConfig } from "next";
 /** @type {import('next').NextConfig} */
 const nextConfig: NextConfig = {
   images: {
+    // Cache optimized remote images aggressively so they aren't re-fetched/processed
+    // on subsequent navigations.
+    minimumCacheTTL: 60 * 60 * 24 * 365,
     remotePatterns: [
       {
         protocol: "https",

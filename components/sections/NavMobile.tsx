@@ -30,19 +30,16 @@ export default function NavMobile({
         >
           <div className="flex flex-col space-y-1.5 w-6">
             <span
-              className={`block h-[1.5px] w-full bg-neutral-800 transition-transform duration-200 ${
-                isMobileMenuOpen ? "translate-y-2 rotate-45" : ""
-              }`}
+              className={`block h-[1.5px] w-full bg-neutral-800 transition-transform duration-200 ${isMobileMenuOpen ? "translate-y-2 rotate-45" : ""
+                }`}
             />
             <span
-              className={`block h-[1.5px] w-full bg-neutral-800 transition-opacity duration-200 ${
-                isMobileMenuOpen ? "opacity-0" : ""
-              }`}
+              className={`block h-[1.5px] w-full bg-neutral-800 transition-opacity duration-200 ${isMobileMenuOpen ? "opacity-0" : ""
+                }`}
             />
             <span
-              className={`block h-[1.5px] w-full bg-neutral-800 transition-transform duration-200 ${
-                isMobileMenuOpen ? "-translate-y-2 -rotate-45" : ""
-              }`}
+              className={`block h-[1.5px] w-full bg-neutral-800 transition-transform duration-200 ${isMobileMenuOpen ? "-translate-y-2 -rotate-45" : ""
+                }`}
             />
           </div>
         </button>
@@ -63,11 +60,10 @@ export default function NavMobile({
                   key={link.id}
                   href={`/${link.id}`}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`text-center text-2xl font-medium py-3 px-6 rounded-full w-max ${
-                    activeSection === link.id
+                  className={`text-center text-2xl font-medium py-3 px-6 rounded-full w-max ${activeSection === link.id
                       ? "bg-background_dark/10"
                       : "text-neutral-600"
-                  }`}
+                    }`}
                 >
                   {link.label}
                 </Link>
@@ -77,7 +73,7 @@ export default function NavMobile({
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="px-6 py-6 text-2xl font-medium flex items-center gap-2"
               >
-                Work With Us <RiArrowRightLine className="size-6" />
+                Get in touch <RiArrowRightLine className="size-6" />
               </Link>
             </div>
           </motion.div>
