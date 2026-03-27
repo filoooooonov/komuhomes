@@ -43,11 +43,25 @@ function buildSubtitle(params: {
   }
 
   if (linkType === "careers") {
+    if (careersCount === 0) return "No open positions";
     const label = careersCount === 1 ? "open position" : "open positions";
     return `${careersCount} ${label}`;
   }
 
   return "";
+}
+
+function getCareerNames(careersPage: Page | null): string[] {
+  if (!careersPage?.layout || !Array.isArray(careersPage.layout)) return [];
+
+  for (const block of careersPage.layout) {
+    if (block.blockType === "careersPositions") {
+      const positionsBlock = block as CareersPositionsBlock;
+      return (positionsBlock.positions || []).map((position) => position.name).filter(Boolean);
+    }
+  }
+
+  return [];
 }
 
 export async function MainLinksBlock({ links }: MainLinksBlockProps) {
@@ -90,23 +104,15 @@ export async function MainLinksBlock({ links }: MainLinksBlockProps) {
       : [];
 
   const careersPage = (careersDocs[0] || null) as Page | null;
-
-  let careersCount = 0;
-
-  if (careersPage?.layout && Array.isArray(careersPage.layout)) {
-    for (const block of careersPage.layout) {
-      if (block.blockType === "careersPositions") {
-        const positionsBlock = block as CareersPositionsBlock;
-        careersCount = positionsBlock.positions?.length ?? 0;
-        break;
-      }
-    }
-  }
+  const careerNames = getCareerNames(careersPage);
+  const careersCount = careerNames.length;
 
   return (
     <section className="bg-white px-4 lg:px-20 py-40 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20">
       {links.map((link) => {
         const subtitle = buildSubtitle({ link, postsCount, careersCount });
+        const shouldShowCareersList = getLinkType(link) === "careers" && careerNames.length > 0;
+        const previewCareers = careerNames.slice(0, 3);
 
         return (
           link.link && (
@@ -139,6 +145,12 @@ export async function MainLinksBlock({ links }: MainLinksBlockProps) {
                 <p className="text-sm flex items-center gap-2">
                   <span className="bg-green block rounded-full w-2 h-2"></span>
                   {subtitle}
+                </p>
+              )}
+              {shouldShowCareersList && (
+                <p className="text-sm text-muted-foreground mt-2 line-clamp-2">
+                  {previewCareers.join(" • ")}
+                  {careerNames.length > previewCareers.length ? " • ..." : ""}
                 </p>
               )}
             </CMSLink>
