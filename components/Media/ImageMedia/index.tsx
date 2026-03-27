@@ -76,6 +76,7 @@ export const ImageMedia: React.FC<MediaProps> = (props) => {
         placeholder="empty"
         priority={priority}
         quality={100}
+        unoptimized
         loading={loading}
         sizes={sizes}
         src={src}
