@@ -3,7 +3,7 @@ import type { Page } from "@/payload-types";
 
 import { getCachedDocument } from "@/utilities/getDocument";
 import { getCachedRedirects } from "@/utilities/getRedirects";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 
 interface Props {
   disableNotFound?: boolean;
@@ -47,5 +47,6 @@ export const PayloadRedirects: React.FC<Props> = async ({
 
   if (disableNotFound) return null;
 
-  notFound();
+  // For corrupted/non-existing URLs, send users back to the main page.
+  redirect("/?error=403");
 };
