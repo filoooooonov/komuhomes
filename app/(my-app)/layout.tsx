@@ -14,6 +14,7 @@ import { draftMode } from "next/headers";
 
 import "./globals.css";
 import { getServerSideURL } from "@/utilities/getURL";
+import { PageLoadFadeOverlay } from "@/components/PageLoadFadeOverlay";
 import Nav from "@/components/sections/Nav";
 import { Toaster } from "@/components/ui/toaster";
 import { ReactLenis } from "@/utils/lenis";
@@ -54,6 +55,7 @@ export default async function RootLayout({
             <Nav />
             {children}
             <Footer />
+            <PageLoadFadeOverlay />
           </Providers>
         </body>
       </ReactLenis>

@@ -6,6 +6,9 @@ import ButtonMain from "@/components/ui/ButtonMain";
 import bg from "@/public/thomas-drouault-jRvwDH_Xqzc-unsplash.jpg";
 import Image from "next/image";
 import { Media } from "@/components/Media";
+import { TextEffect } from "@/components/motion-primitives/text-effect";
+import { motion } from "motion/react";
+
 
 type MainHeroLayoutProps = Pick<MainHeroProps, "title" | "mainText" | "mainCTAText">;
 
@@ -15,11 +18,34 @@ const MainHeroDesktopLayout: React.FC<MainHeroLayoutProps> = ({
   mainCTAText,
 }) => {
   return (
-    <div className="hidden lg:flex pt-40 pb-20 h-full flex-col justify-between relative z-20">
-      <h1 className="max-w-2xl text-3xl! lg:text-5xl! mt-80 lg:mt-0">{title}</h1>
+    <div className="hidden lg:flex pt-40 pb-52 h-full flex-col justify-between relative z-20">
+      {/* <h1 className="max-w-2xl text-3xl! lg:text-5xl! mt-80 lg:mt-0">{title}</h1> */}
+      <TextEffect
+        as="h1"
+        preset="fade-in-blur"
+        per="char"
+        speedReveal={1.5}
+        speedSegment={0.2}
+        delay={0.3}
+        className="max-w-2xl text-3xl! lg:text-5xl! mt-80 lg:mt-0"
+      >
+        {title}
+      </TextEffect>
       <div className="space-y-6">
-        <p className="font-medium lg:max-w-1/3">{mainText}</p>
-        <ButtonMain text={mainCTAText} link="#contact" />
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, delay: 0.9 }}
+          className="font-medium lg:max-w-1/3">{mainText}</motion.p>
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, delay: 0.9 }}>
+          <ButtonMain text={mainCTAText} link="#contact" />
+        </motion.div>
+
       </div>
     </div>
   );
