@@ -69,7 +69,7 @@ export const ImageMedia: React.FC<MediaProps> = (props) => {
         className={cn(
           imgClassName,
           "transition-all duration-500 ease-out",
-          isLoaded ? "opacity-100 blur-0 scale-100" : "opacity-70 blur-lg scale-105",
+          isLoaded ? "opacity-100 blur-0" : "opacity-70 blur-sm",
         )}
         fill={fill}
         height={!fill ? height : undefined}
