@@ -59,10 +59,35 @@ const MainHeroMobileLayout: React.FC<MainHeroLayoutProps> = ({
   return (
     <div className="flex lg:hidden justify-end flex-col relative z-20 pt-60 pb-20">
       <div>
-        <h1 className="max-w-3xl text-3xl! mb-20">{title}</h1>
+        <TextEffect
+          as="h1"
+          preset="fade-in-blur"
+          per="char"
+          speedReveal={1.5}
+          speedSegment={0.2}
+          delay={0.3}
+          className="max-w-3xl text-3xl! mb-20"
+        >
+          {title}
+        </TextEffect>
         <div className="space-y-6">
-          <p className="font-medium lg:max-w-1/4">{mainText}</p>
-          <ButtonMain text={mainCTAText} link="#contact" />
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, delay: 0.9 }}
+            className="font-medium lg:max-w-1/4"
+          >
+            {mainText}
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, delay: 0.9 }}
+          >
+            <ButtonMain text={mainCTAText} link="#contact" />
+          </motion.div>
         </div>
       </div>
     </div>
