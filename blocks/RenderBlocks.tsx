@@ -19,6 +19,7 @@ import { CareersHeroBlock } from "@/blocks/careers/CareersHero/Component";
 import { CareersPositionsBlock } from "@/blocks/careers/CareersPositions/Component";
 import { AboutStoryBlock } from "@/blocks/about/AboutStory/Component";
 import { AboutTeamBlock } from "@/blocks/about/AboutTeam/Component";
+import { FooterBlock } from "@/blocks/landing/Footer/Component";
 const blockComponents = {
   content: ContentBlock,
   mainHero: MainHeroBlock,
@@ -38,6 +39,7 @@ const blockComponents = {
   careersPositions: CareersPositionsBlock,
   aboutStory: AboutStoryBlock,
   aboutTeam: AboutTeamBlock,
+  footer: FooterBlock,
 };
 
 export const RenderBlocks: React.FC<{

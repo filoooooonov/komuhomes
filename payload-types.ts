@@ -159,6 +159,7 @@ export interface Page {
     | CareersPositionsBlock
     | AboutStoryBlock
     | AboutTeamBlock
+    | FooterBlock
   )[];
   meta?: {
     title?: string | null;
@@ -857,6 +858,29 @@ export interface AboutTeamBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FooterBlock".
+ */
+export interface FooterBlock {
+  address?: string | null;
+  emailText?: string | null;
+  phone?: string | null;
+  leftLinks: {
+    label: string;
+    href: string;
+    id?: string | null;
+  }[];
+  rightLinks: {
+    label: string;
+    href: string;
+    id?: string | null;
+  }[];
+  copyrightText: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'footer';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
  */
 export interface Post {
@@ -1163,6 +1187,7 @@ export interface PagesSelect<T extends boolean = true> {
         careersPositions?: T | CareersPositionsBlockSelect<T>;
         aboutStory?: T | AboutStoryBlockSelect<T>;
         aboutTeam?: T | AboutTeamBlockSelect<T>;
+        footer?: T | FooterBlockSelect<T>;
       };
   meta?:
     | T
@@ -1460,6 +1485,32 @@ export interface AboutTeamBlockSelect<T extends boolean = true> {
         linkedin?: T;
         id?: T;
       };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FooterBlock_select".
+ */
+export interface FooterBlockSelect<T extends boolean = true> {
+  address?: T;
+  emailText?: T;
+  phone?: T;
+  leftLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  rightLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  copyrightText?: T;
   id?: T;
   blockName?: T;
 }

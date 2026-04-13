@@ -24,6 +24,7 @@ import { CareersHero } from "@/blocks/careers/CareersHero/config";
 import { CareersPositions } from "@/blocks/careers/CareersPositions/config";
 import { AboutStory } from "@/blocks/about/AboutStory/config";
 import { AboutTeam } from "@/blocks/about/AboutTeam/config";
+import { FooterBlock } from "@/blocks/landing/Footer/config";
 import {
   MetaDescriptionField,
   MetaImageField,
@@ -104,6 +105,7 @@ export const Pages: CollectionConfig<"pages"> = {
                 CareersPositions,
                 AboutStory,
                 AboutTeam,
+                FooterBlock,
               ],
               required: true,
               admin: {

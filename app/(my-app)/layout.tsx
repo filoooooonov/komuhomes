@@ -54,7 +54,6 @@ export default async function RootLayout({
             <Toaster />
             <Nav />
             {children}
-            <Footer />
             <PageLoadFadeOverlay />
           </Providers>
         </body>
