@@ -23,6 +23,7 @@ export interface Props {
   onLoad?: () => void
   loading?: 'lazy' | 'eager' // for NextImage only
   priority?: boolean // for NextImage only
+  quality?: number // for NextImage only
   ref?: Ref<HTMLImageElement | HTMLVideoElement | null>
   resource?: MediaType | SanitizedMedia | string | number | null // for Payload media
   size?: string // for NextImage only

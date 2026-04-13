@@ -7,6 +7,7 @@ import type {
 } from "@/payload-types";
 import configPromise from "@payload-config";
 import { draftMode } from "next/headers";
+import { unstable_cache } from "next/cache";
 import { getPayload } from "payload";
 
 import { Media } from "@/components/Media";
@@ -64,47 +65,112 @@ function getCareerNames(careersPage: Page | null): string[] {
   return [];
 }
 
+const getMainLinksMetaCached = unstable_cache(
+  async () => {
+    const payload = await getPayload({ config: configPromise });
+
+    const [postsResult, careersResult] = await Promise.all([
+      payload.find({
+        collection: "posts",
+        depth: 0,
+        limit: 0,
+        pagination: false,
+      }),
+      payload.find({
+        collection: "pages",
+        depth: 0,
+        limit: 1,
+        pagination: false,
+        where: {
+          slug: {
+            equals: "careers",
+          },
+        },
+        select: {
+          layout: true,
+        },
+      }),
+    ]);
+
+    const postsCount =
+      typeof postsResult.totalDocs === "number"
+        ? postsResult.totalDocs
+        : Array.isArray(postsResult.docs)
+          ? postsResult.docs.length
+          : 0;
+
+    const careersDocs = Array.isArray(careersResult)
+      ? careersResult
+      : Array.isArray(careersResult?.docs)
+        ? careersResult.docs
+        : [];
+
+    const careersPage = (careersDocs[0] || null) as Page | null;
+    const careerNames = getCareerNames(careersPage);
+
+    return {
+      postsCount,
+      careerNames,
+    };
+  },
+  ["main-links-meta"],
+  { revalidate: 300 },
+);
+
 export async function MainLinksBlock({ links }: MainLinksBlockProps) {
   const { isEnabled: draft } = await draftMode();
+
   const payload = await getPayload({ config: configPromise });
 
-  const [postsResult, careersResult] = await Promise.all([
-    payload.find({
-      collection: "posts",
-      draft,
-      limit: 1,
-      overrideAccess: draft,
-    }),
-    payload.find({
-      collection: "pages",
-      depth: 2,
-      draft,
-      limit: 1,
-      pagination: false,
-      overrideAccess: draft,
-      where: {
-        slug: {
-          equals: "careers",
-        },
-      },
-    }),
-  ]);
+  const { postsCount, careerNames } = draft
+    ? await (async () => {
+        const [postsResult, careersResult] = await Promise.all([
+          payload.find({
+            collection: "posts",
+            draft,
+            depth: 0,
+            limit: 0,
+            pagination: false,
+            overrideAccess: true,
+          }),
+          payload.find({
+            collection: "pages",
+            draft,
+            depth: 0,
+            limit: 1,
+            pagination: false,
+            overrideAccess: true,
+            where: {
+              slug: {
+                equals: "careers",
+              },
+            },
+            select: {
+              layout: true,
+            },
+          }),
+        ]);
 
-  const postsCount =
-    typeof postsResult.totalDocs === "number"
-      ? postsResult.totalDocs
-      : Array.isArray(postsResult.docs)
-        ? postsResult.docs.length
-        : 0;
+        const postsCount =
+          typeof postsResult.totalDocs === "number"
+            ? postsResult.totalDocs
+            : Array.isArray(postsResult.docs)
+              ? postsResult.docs.length
+              : 0;
 
-  const careersDocs = Array.isArray(careersResult)
-    ? careersResult
-    : Array.isArray(careersResult?.docs)
-      ? careersResult.docs
-      : [];
+        const careersDocs = Array.isArray(careersResult)
+          ? careersResult
+          : Array.isArray(careersResult?.docs)
+            ? careersResult.docs
+            : [];
 
-  const careersPage = (careersDocs[0] || null) as Page | null;
-  const careerNames = getCareerNames(careersPage);
+        const careersPage = (careersDocs[0] || null) as Page | null;
+        const careerNames = getCareerNames(careersPage);
+
+        return { postsCount, careerNames };
+      })()
+    : await getMainLinksMetaCached();
+
   const careersCount = careerNames.length;
 
   return (
@@ -120,7 +186,7 @@ export async function MainLinksBlock({ links }: MainLinksBlockProps) {
               key={link.id}
               {...link.link}
               appearance="inline"
-              className="group flex flex-col cursor-pointer l"
+              className="group flex flex-col cursor-pointer"
             >
               <div className="relative bg-neutral-100 rounded-3xl border-4 border-white h-60 md:h-125 shadow-2xl shadow-neutral-200 w-full overflow-hidden">
                 {link.image && (
@@ -130,6 +196,7 @@ export async function MainLinksBlock({ links }: MainLinksBlockProps) {
                     className="relative size-full"
                     pictureClassName="relative block size-full"
                     imgClassName="object-cover"
+                    quality={82}
                   />
                 )}
               </div>

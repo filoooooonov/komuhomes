@@ -20,6 +20,7 @@ export const ImageMedia: React.FC<MediaProps> = (props) => {
     pictureClassName,
     imgClassName,
     priority,
+    quality: qualityFromProps,
     resource,
     size: sizeFromProps,
     src: srcFromProps,
@@ -61,6 +62,7 @@ export const ImageMedia: React.FC<MediaProps> = (props) => {
       .join(", ");
 
   const [isLoaded, setIsLoaded] = useState(false);
+  const quality = typeof qualityFromProps === "number" ? qualityFromProps : 82;
 
   return (
     <picture className={cn("block", pictureClassName)}>
@@ -69,18 +71,18 @@ export const ImageMedia: React.FC<MediaProps> = (props) => {
         className={cn(
           imgClassName,
           "transition-all duration-500 ease-out",
-          isLoaded ? "opacity-100 blur-0" : "opacity-70 blur-sm",
+          isLoaded ? "opacity-100" : "opacity-85",
         )}
         fill={fill}
         height={!fill ? height : undefined}
         placeholder="empty"
         priority={priority}
-        quality={100}
+        quality={quality}
         loading={loading}
         sizes={sizes}
         src={src}
         width={!fill ? width : undefined}
-        onLoadingComplete={() => setIsLoaded(true)}
+        onLoad={() => setIsLoaded(true)}
       />
     </picture>
   );
