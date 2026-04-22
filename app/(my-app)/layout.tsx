@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { cn } from "@/utilities/ui";
 import { GeistSans } from "geist/font/sans";
 import { DM_Sans } from "next/font/google";
+import Script from "next/script";
 import React from "react";
 
 import { AdminBar } from "@/components/AdminBar";
@@ -40,6 +41,19 @@ export default async function RootLayout({
         <InitTheme />
         <link href="/favicon.ico" rel="icon" sizes="32x32" />
         <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+        <Script
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtag/js?id=G-90RWVXCZH4"
+        />
+        <Script
+          id="ga4-init"
+          strategy="afterInteractive"
+        >{`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-90RWVXCZH4');
+        `}</Script>
       </head>
       <ReactLenis root>
         <body
