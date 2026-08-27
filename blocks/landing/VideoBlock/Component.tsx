@@ -3,7 +3,7 @@
 import type { VideoBlock as VideoBlockProps } from "@/payload-types";
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import Player from "next-video/player";
+import HlsVideo from "hls-video-element/react";
 
 const MUX_PLAYBACK_ID = /^[A-Za-z0-9]{20,}$/;
 const MUX_STREAM_URL = /^https?:\/\/stream\.mux\.com\/([^./?]+)/i;
@@ -21,6 +21,7 @@ const resolveSource = (videoUrl?: string | null) => {
     return {
       src: `https://stream.mux.com/${value}.m3u8`,
       poster: `https://image.mux.com/${value}/thumbnail.webp`,
+      isHls: true,
     };
   }
 
@@ -29,10 +30,15 @@ const resolveSource = (videoUrl?: string | null) => {
     return {
       src: value,
       poster: `https://image.mux.com/${playbackId}/thumbnail.webp`,
+      isHls: true,
     };
   }
 
-  return { src: value, poster: undefined };
+  return {
+    src: value,
+    poster: undefined,
+    isHls: /\.m3u8(\?|$)/i.test(value),
+  };
 };
 
 export const VideoBlock: React.FC<VideoBlockProps> = ({ videoUrl }) => {
@@ -54,6 +60,14 @@ export const VideoBlock: React.FC<VideoBlockProps> = ({ videoUrl }) => {
   );
 
   const source = resolveSource(videoUrl);
+  const playerProps = {
+    src: source?.src,
+    poster: source?.poster,
+    controls: true,
+    playsInline: true,
+    preload: "metadata" as const,
+    className: "size-full object-cover",
+  };
 
   return (
     <section ref={containerRef} id="video" className="relative z-50 h-[200vh] px-4 md:px-0">
@@ -66,14 +80,12 @@ export const VideoBlock: React.FC<VideoBlockProps> = ({ videoUrl }) => {
         className="sticky top-0 w-full h-screen overflow-hidden bg-neutral-200 rounded-3xl md:rounded-none"
       >
         <div className="absolute inset-0">
-          {source && (
-            <Player
-              src={source.src}
-              poster={source.poster}
-              className="size-full object-cover"
-              style={{ width: "100%", height: "100%" }}
-            />
-          )}
+          {source &&
+            (source.isHls ? (
+              <HlsVideo {...playerProps} />
+            ) : (
+              <video {...playerProps} />
+            ))}
         </div>
       </motion.div>
     </section>
