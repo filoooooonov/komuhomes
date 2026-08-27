@@ -1,4 +1,5 @@
 import type { TextFieldSingleValidation } from "payload";
+import { PostVideo } from "@/blocks/PostVideo/config";
 import {
   BoldFeature,
   HeadingFeature,
@@ -9,6 +10,7 @@ import {
   FixedToolbarFeature,
   InlineToolbarFeature,
   UploadFeature,
+  BlocksFeature,
   lexicalEditor,
   type LinkFields,
 } from "@payloadcms/richtext-lexical";
@@ -19,6 +21,7 @@ export const defaultLexical = lexicalEditor({
     FixedToolbarFeature(),
     InlineToolbarFeature(),
     UploadFeature(),
+    BlocksFeature({ blocks: [PostVideo] }),
     HeadingFeature({
       enabledHeadingSizes: ["h2", "h3", "h4", "h5", "h6"],
     }),

@@ -19,8 +19,10 @@ import type {
   MediaBlock as MediaBlockProps,
   PrivacyPolicyBlock as PrivacyPolicyBlockProps,
   ContactBlock as ContactBlockProps,
+  PostVideoBlock as PostVideoBlockProps,
 } from "@/payload-types";
 import { CallToActionBlock } from "@/blocks/landing/CallToAction/Component";
+import { PostVideoBlock } from "@/blocks/PostVideo/Component";
 import { cn } from "@/utilities/ui";
 
 type NodeTypes =
@@ -32,6 +34,7 @@ type NodeTypes =
     | MainHeroBlockProps
     | PrivacyPolicyBlockProps
     | ContactBlockProps
+    | PostVideoBlockProps
   >;
 
 const internalDocToHref = ({ linkNode }: { linkNode: SerializedLinkNode }) => {
@@ -92,6 +95,7 @@ const jsxConverters: JSXConvertersFunction<NodeTypes> = ({
     ),
     code: ({ node }) => <CodeBlock className="col-start-2" {...node.fields} />,
     cta: ({ node }) => <CallToActionBlock {...node.fields} />,
+    postVideo: ({ node }) => <PostVideoBlock {...node.fields} />,
   },
 });
 
