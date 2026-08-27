@@ -1,16 +1,39 @@
 "use client";
 
 import type { VideoBlock as VideoBlockProps } from "@/payload-types";
-import React, { useRef, useEffect } from "react";
+import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { LiaCubeSolid } from "react-icons/lia";
-import Video from "next-video";
-import video from "@/videos/vitalsigns_vid.mp4";
-import { useState } from "react";
-import { PlayCircleIcon } from "lucide-react";
-import img from "@/public/new_logo.png";
-import Image from "next/image";
-// import thumbnail from "@/public/thumbnail.png";
+import Player from "next-video/player";
+
+const MUX_PLAYBACK_ID = /^[A-Za-z0-9]{20,}$/;
+const MUX_STREAM_URL = /^https?:\/\/stream\.mux\.com\/([^./?]+)/i;
+
+/**
+ * The block stores a single text field, so accept anything an editor is likely
+ * to paste: a bare Mux playback ID, a Mux stream URL, or a plain video URL.
+ * Mux sources get a poster derived from the playback ID for free.
+ */
+const resolveSource = (videoUrl?: string | null) => {
+  const value = videoUrl?.trim();
+  if (!value) return null;
+
+  if (MUX_PLAYBACK_ID.test(value)) {
+    return {
+      src: `https://stream.mux.com/${value}.m3u8`,
+      poster: `https://image.mux.com/${value}/thumbnail.webp`,
+    };
+  }
+
+  const playbackId = value.match(MUX_STREAM_URL)?.[1];
+  if (playbackId) {
+    return {
+      src: value,
+      poster: `https://image.mux.com/${playbackId}/thumbnail.webp`,
+    };
+  }
+
+  return { src: value, poster: undefined };
+};
 
 export const VideoBlock: React.FC<VideoBlockProps> = ({ videoUrl }) => {
   const containerRef = useRef(null);
@@ -30,7 +53,7 @@ export const VideoBlock: React.FC<VideoBlockProps> = ({ videoUrl }) => {
     [48, 0, 0, 48]
   );
 
-  const [isPlaying, setIsPlaying] = useState(false);
+  const source = resolveSource(videoUrl);
 
   return (
     <section ref={containerRef} id="video" className="relative z-50 h-[200vh] px-4 md:px-0">
@@ -42,17 +65,15 @@ export const VideoBlock: React.FC<VideoBlockProps> = ({ videoUrl }) => {
         }}
         className="sticky top-0 w-full h-screen overflow-hidden bg-neutral-200 rounded-3xl md:rounded-none"
       >
-        <div className="absolute inset-0 flex items-center justify-center">
-          <p className="absolute left-4 md:left-12 top-6 md:top-10 text-base md:text-xl text-neutral-200 z-20 flex items-center gap-2">
-            <LiaCubeSolid className="size-8" />
-            Product Showcase{" "}
-          </p>
-          {/* <Video src={video} poster={thumbnail.src}>
-            <PlayCircleIcon
-              onClick={() => setIsPlaying(true)}
-              className="size-8 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 cursor-pointer"
+        <div className="absolute inset-0">
+          {source && (
+            <Player
+              src={source.src}
+              poster={source.poster}
+              className="size-full object-cover"
+              style={{ width: "100%", height: "100%" }}
             />
-          </Video> */}
+          )}
         </div>
       </motion.div>
     </section>
