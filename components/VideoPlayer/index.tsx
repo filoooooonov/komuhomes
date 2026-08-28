@@ -10,6 +10,8 @@ type Props = {
   className?: string;
   controls?: boolean;
   objectFit?: "cover" | "contain";
+  /** Which second of the video to freeze for the poster. */
+  posterTime?: number | null;
 };
 
 /**
@@ -21,8 +23,9 @@ export const VideoPlayer: React.FC<Props> = ({
   className = "size-full",
   controls = true,
   objectFit = "cover",
+  posterTime,
 }) => {
-  const source = resolveVideoSource(videoUrl);
+  const source = resolveVideoSource(videoUrl, posterTime);
   if (!source) return null;
 
   const playerProps = {

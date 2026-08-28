@@ -646,6 +646,10 @@ export interface PrivacyPolicyBlock {
  */
 export interface VideoBlock {
   videoUrl: string;
+  /**
+   * Which second of the video to freeze for the preview image shown before play. Leave empty to use the video's default. Preview a frame first at https://image.mux.com/<playback-id>/thumbnail.webp?time=4 — only applies to Mux videos.
+   */
+  posterTime?: number | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'videoBlock';
@@ -699,6 +703,10 @@ export interface BannerGreenBlock {
    * Mux stream URL (https://stream.mux.com/<id>.m3u8), a bare Mux playback ID, or a direct video URL. Leave empty to show text only.
    */
   videoUrl?: string | null;
+  /**
+   * Which second of the video to freeze for the preview image shown before play. Leave empty to use the video's default. Preview a frame first at https://image.mux.com/<playback-id>/thumbnail.webp?time=4 — only applies to Mux videos.
+   */
+  posterTime?: number | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'bannergreen';
@@ -1320,6 +1328,7 @@ export interface PrivacyPolicyBlockSelect<T extends boolean = true> {
  */
 export interface VideoBlockSelect<T extends boolean = true> {
   videoUrl?: T;
+  posterTime?: T;
   id?: T;
   blockName?: T;
 }
@@ -1358,6 +1367,7 @@ export interface BannerGreenBlockSelect<T extends boolean = true> {
   description?: T;
   title?: T;
   videoUrl?: T;
+  posterTime?: T;
   id?: T;
   blockName?: T;
 }
@@ -1938,6 +1948,10 @@ export interface PostVideoBlock {
    */
   videoUrl: string;
   caption?: string | null;
+  /**
+   * Which second of the video to freeze for the preview image shown before play. Leave empty to use the video's default. Preview a frame first at https://image.mux.com/<playback-id>/thumbnail.webp?time=4 — only applies to Mux videos.
+   */
+  posterTime?: number | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'postVideo';

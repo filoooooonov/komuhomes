@@ -8,6 +8,7 @@ export const BannerGreenBlock: React.FC<BannerGreenBlockProps> = ({
   description,
   title,
   videoUrl,
+  posterTime,
 }) => {
   // Without a video the block keeps its original description-left/title-right
   // layout, so existing content is unaffected.
@@ -34,7 +35,7 @@ export const BannerGreenBlock: React.FC<BannerGreenBlockProps> = ({
 
         <div className="w-full md:w-[60%]">
           <div className="relative aspect-video w-full overflow-hidden rounded-xl md:rounded-2xl bg-black">
-            <VideoPlayer videoUrl={videoUrl} />
+            <VideoPlayer videoUrl={videoUrl} posterTime={posterTime} />
           </div>
         </div>
       </div>

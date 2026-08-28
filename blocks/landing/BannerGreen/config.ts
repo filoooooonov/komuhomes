@@ -1,5 +1,7 @@
 import type { Block } from "payload";
 
+import { posterTime } from "@/fields/posterTime";
+
 export const BannerGreen: Block = {
   // Keep slug stable so existing content with blockType "bannergreen" works
   slug: "bannergreen",
@@ -26,6 +28,7 @@ export const BannerGreen: Block = {
           "Mux stream URL (https://stream.mux.com/<id>.m3u8), a bare Mux playback ID, or a direct video URL. Leave empty to show text only.",
       },
     },
+    posterTime,
   ],
   labels: {
     plural: "Banner Greens",

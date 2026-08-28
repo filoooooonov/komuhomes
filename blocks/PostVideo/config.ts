@@ -1,5 +1,7 @@
 import type { Block } from "payload";
 
+import { posterTime } from "@/fields/posterTime";
+
 export const PostVideo: Block = {
   slug: "postVideo",
   interfaceName: "PostVideoBlock",
@@ -19,6 +21,7 @@ export const PostVideo: Block = {
       type: "text",
       label: "Caption (optional)",
     },
+    posterTime,
   ],
   labels: {
     singular: "Video",

@@ -8,6 +8,7 @@ import {
 } from "@payloadcms/richtext-lexical";
 
 import { linkGroup } from "@/fields/linkGroup";
+import { posterTime } from "@/fields/posterTime";
 
 export const VideoBlock: Block = {
   slug: "videoBlock",
@@ -19,6 +20,7 @@ export const VideoBlock: Block = {
       required: true,
       label: "Video URL",
     },
+    posterTime,
   ],
   labels: {
     singular: "Video Block",

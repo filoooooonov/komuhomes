@@ -6,7 +6,10 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { resolveVideoSource } from "@/utilities/resolveVideoSource";
 
-export const VideoBlock: React.FC<VideoBlockProps> = ({ videoUrl }) => {
+export const VideoBlock: React.FC<VideoBlockProps> = ({
+  videoUrl,
+  posterTime,
+}) => {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -36,7 +39,7 @@ export const VideoBlock: React.FC<VideoBlockProps> = ({ videoUrl }) => {
         className="sticky top-0 w-full h-screen overflow-hidden bg-neutral-200 rounded-3xl md:rounded-none"
       >
         <div className="absolute inset-0">
-          {source && <VideoPlayer videoUrl={videoUrl} />}
+          {source && <VideoPlayer videoUrl={videoUrl} posterTime={posterTime} />}
         </div>
       </motion.div>
     </section>
