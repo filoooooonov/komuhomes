@@ -12,7 +12,7 @@ export const PostVideoBlock: React.FC<PostVideoBlockProps> = ({
   return (
     <figure className="not-prose my-8">
       <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black">
-        <VideoPlayer videoUrl={videoUrl} className="size-full object-contain" />
+        <VideoPlayer videoUrl={videoUrl} objectFit="contain" />
       </div>
       {caption && (
         <figcaption className="mt-2 text-sm text-neutral-500">

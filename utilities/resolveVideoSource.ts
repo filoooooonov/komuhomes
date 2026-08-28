@@ -10,7 +10,8 @@ export type VideoSource = {
 /**
  * Video blocks store a single text field, so accept anything an editor is
  * likely to paste: a bare Mux playback ID, a Mux stream URL, or a plain video
- * URL. Mux sources get a poster derived from the playback ID for free.
+ * URL. Mux sources get a poster derived from the playback ID for free — Mux
+ * defaults that frame to the middle of the video, so it is representative.
  */
 export const resolveVideoSource = (
   videoUrl?: string | null
@@ -21,7 +22,7 @@ export const resolveVideoSource = (
   if (MUX_PLAYBACK_ID.test(value)) {
     return {
       src: `https://stream.mux.com/${value}.m3u8`,
-      poster: `https://image.mux.com/${value}/thumbnail.webp`,
+      poster: `https://image.mux.com/${value}/thumbnail.webp?width=1600`,
       isHls: true,
     };
   }
@@ -30,7 +31,7 @@ export const resolveVideoSource = (
   if (playbackId) {
     return {
       src: value,
-      poster: `https://image.mux.com/${playbackId}/thumbnail.webp`,
+      poster: `https://image.mux.com/${playbackId}/thumbnail.webp?width=1600`,
       isHls: true,
     };
   }
