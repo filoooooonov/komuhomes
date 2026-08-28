@@ -17,6 +17,15 @@ export const BannerGreen: Block = {
       required: true,
       label: "Title",
     },
+    {
+      name: "videoUrl",
+      type: "text",
+      label: "Video URL (optional)",
+      admin: {
+        description:
+          "Mux stream URL (https://stream.mux.com/<id>.m3u8), a bare Mux playback ID, or a direct video URL. Leave empty to show text only.",
+      },
+    },
   ],
   labels: {
     plural: "Banner Greens",

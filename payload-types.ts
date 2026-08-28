@@ -695,6 +695,10 @@ export interface ContactBlock {
 export interface BannerGreenBlock {
   description: string;
   title: string;
+  /**
+   * Mux stream URL (https://stream.mux.com/<id>.m3u8), a bare Mux playback ID, or a direct video URL. Leave empty to show text only.
+   */
+  videoUrl?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'bannergreen';
@@ -1353,6 +1357,7 @@ export interface ContactBlockSelect<T extends boolean = true> {
 export interface BannerGreenBlockSelect<T extends boolean = true> {
   description?: T;
   title?: T;
+  videoUrl?: T;
   id?: T;
   blockName?: T;
 }
