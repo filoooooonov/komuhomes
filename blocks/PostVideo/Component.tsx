@@ -5,7 +5,6 @@ import { resolveVideoSource } from "@/utilities/resolveVideoSource";
 
 export const PostVideoBlock: React.FC<PostVideoBlockProps> = ({
   videoUrl,
-  caption,
   posterTime,
 }) => {
   if (!resolveVideoSource(videoUrl)) return null;
@@ -15,11 +14,7 @@ export const PostVideoBlock: React.FC<PostVideoBlockProps> = ({
       <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black">
         <VideoPlayer videoUrl={videoUrl} objectFit="contain" posterTime={posterTime} />
       </div>
-      {caption && (
-        <figcaption className="mt-2 text-sm text-neutral-500">
-          {caption}
-        </figcaption>
-      )}
+      {/* Captions are hidden for now; the field stays so the text survives. */}
     </figure>
   );
 };
