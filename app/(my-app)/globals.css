@@ -52,7 +52,7 @@ p {
 }
 
 .blog-post-content figcaption {
-  @apply mt-2 text-sm text-neutral-500 bg-red-500;
+  @apply mt-2 text-sm text-neutral-500;
 }
 
 .button_main {
