@@ -6,6 +6,7 @@ import { getPayload, type RequiredDataFromCollectionSlug } from "payload";
 import { draftMode } from "next/headers";
 
 import { formatDateTime } from "@/utilities/formatDateTime";
+import { mergeOpenGraph } from "@/utilities/mergeOpenGraph";
 import { Media } from "@/components/Media";
 import ButtonMain from "@/components/ui/ButtonMain";
 
@@ -42,6 +43,11 @@ async function getPosts(): Promise<Post[]> {
 export const metadata: Metadata = {
   title: "Blog · KomuHomes",
   description: "Latest insights and updates from KomuHomes.",
+  openGraph: mergeOpenGraph({
+    title: "Blog · KomuHomes",
+    description: "Latest insights and updates from KomuHomes.",
+    url: "/blog",
+  }),
 };
 
 export const revalidate = 60; // Re-generate blog page at most once per 60 seconds
