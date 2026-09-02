@@ -13,6 +13,8 @@ import Link from "next/link";
 import { Media } from "@/components/Media";
 import RichText from "@/components/RichText";
 import { formatDateTime } from "@/utilities/formatDateTime";
+import { mergeOpenGraph } from "@/utilities/mergeOpenGraph";
+import { getOGImageURL } from "@/utilities/getOGImageURL";
 
 type Post = RequiredDataFromCollectionSlug<"posts">;
 
@@ -148,9 +150,18 @@ export async function generateMetadata({
     ? `${post.title} · KomuHomes`
     : "Blog · KomuHomes";
 
+  const heroImageURL = getOGImageURL(post.heroImage);
+
   return {
     title,
     description: post.excerpt || undefined,
+    openGraph: mergeOpenGraph({
+      type: "article",
+      title,
+      description: post.excerpt || undefined,
+      url: `/blog/${slug}`,
+      images: heroImageURL ? [{ url: heroImageURL }] : undefined,
+    }),
   };
 }
 

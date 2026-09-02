@@ -21,7 +21,7 @@ import { getServerSideURL } from "@/utilities/getURL";
 import { sendFormSubmissionEmail } from "@/utilities/sendFormSubmissionEmail";
 
 const generateTitle: GenerateTitle<Page> = ({ doc }) => {
-  return doc?.title ? `${doc.title} · Ikigaia` : "Ikigaia";
+  return doc?.title ? `${doc.title} · KomuHomes` : "KomuHomes";
 };
 
 const generateURL: GenerateURL<Page> = ({ doc }) => {

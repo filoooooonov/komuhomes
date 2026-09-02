@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
 
+import { mergeOpenGraph } from "@/utilities/mergeOpenGraph";
+
+const description =
+  "Tietosuojaseloste, jossa kerrotaan, miten Intu Enterprises Oy käsittelee henkilötietoja KomuHomes-verkkosivuilla.";
+
 export const metadata: Metadata = {
   title: "Privacy · KomuHomes",
-  description:
-    "Tietosuojaseloste, jossa kerrotaan, miten Intu Enterprises Oy käsittelee henkilötietoja KomuHomes-verkkosivuilla.",
+  description,
+  openGraph: mergeOpenGraph({
+    title: "Privacy · KomuHomes",
+    description,
+    url: "/privacy",
+  }),
 };
 
 export default function PrivacyPage() {
